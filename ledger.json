@@ -1,61 +1,61 @@
 {
-  "generatedAt": "2026-11-27T11:52:12.997Z",
+  "generatedAt": "2026-11-29T04:45:07.207Z",
   "usdToCnyRate": 7.25,
   "totals": {
-    "calls": 52477,
-    "inputTokens": 362753467,
-    "outputTokens": 47646604,
-    "cacheReadTokens": 9540130797,
-    "cacheCreationTokens": 555329968,
-    "totalTokens": 10505860836,
-    "costUsd": 6014.2414,
-    "costCny": 43603.25,
-    "totalReplies": 15781,
-    "commentReplies": 12625,
-    "dmReplies": 3156
+    "calls": 62188,
+    "inputTokens": 420841971,
+    "outputTokens": 49913622,
+    "cacheReadTokens": 9498902309,
+    "cacheCreationTokens": 559230546,
+    "totalTokens": 10528888448,
+    "costUsd": 6092.6454,
+    "costCny": 44171.68,
+    "totalReplies": 17054,
+    "commentReplies": 13856,
+    "dmReplies": 3198
   },
   "byModel": [
     {
       "family": "opus",
-      "calls": 17538,
-      "totalTokens": 6036486739,
-      "costUsd": 3428.1487,
-      "sharePct": 57
+      "calls": 16636,
+      "totalTokens": 5631078327,
+      "costUsd": 3310.6467,
+      "sharePct": 54.34
     },
     {
       "family": "fable",
-      "calls": 5582,
-      "totalTokens": 2176100745,
-      "costUsd": 1680.097,
-      "sharePct": 27.94
+      "calls": 6339,
+      "totalTokens": 2537160321,
+      "costUsd": 1875.3711,
+      "sharePct": 30.78
     },
     {
       "family": "gemini",
-      "calls": 6470,
-      "totalTokens": 1275500589,
-      "costUsd": 525.3961,
-      "sharePct": 8.74
+      "calls": 12272,
+      "totalTokens": 1294593839,
+      "costUsd": 526.0209,
+      "sharePct": 8.63
     },
     {
       "family": "sonnet",
       "calls": 6361,
       "totalTokens": 506576216,
       "costUsd": 283.5907,
-      "sharePct": 4.72
+      "sharePct": 4.65
     },
     {
       "family": "gpt",
       "calls": 867,
       "totalTokens": 156197032,
       "costUsd": 78.0641,
-      "sharePct": 1.3
+      "sharePct": 1.28
     },
     {
       "family": "haiku",
       "calls": 9155,
       "totalTokens": 227214755,
       "costUsd": 15.4192,
-      "sharePct": 0.26
+      "sharePct": 0.25
     },
     {
       "family": "glm",
@@ -73,15 +73,15 @@
     },
     {
       "family": "swe",
-      "calls": 6131,
-      "totalTokens": 106558435,
-      "costUsd": 0.1578,
+      "calls": 10183,
+      "totalTokens": 154650167,
+      "costUsd": 0.165,
       "sharePct": 0
     },
     {
       "family": "compactor",
-      "calls": 89,
-      "totalTokens": 8828742,
+      "calls": 91,
+      "totalTokens": 9020208,
       "costUsd": 0,
       "sharePct": 0
     }
@@ -90,37 +90,37 @@
     {
       "scope": "films",
       "label": "视频制作",
-      "calls": 18712,
-      "totalTokens": 7498559965,
-      "costUsd": 4359.6483
+      "calls": 18195,
+      "totalTokens": 7316376363,
+      "costUsd": 4352.391
     },
     {
       "scope": "replies",
       "label": "评论与私信回复",
-      "calls": 19389,
-      "totalTokens": 513635245,
-      "costUsd": 396.9901
+      "calls": 23894,
+      "totalTokens": 535853362,
+      "costUsd": 397.3344
     },
     {
       "scope": "dynamics",
       "label": "日常动态",
-      "calls": 171,
-      "totalTokens": 5290008,
+      "calls": 192,
+      "totalTokens": 5522711,
       "costUsd": 12.1723
     },
     {
       "scope": "project",
       "label": "工程开发与运维",
-      "calls": 8447,
-      "totalTokens": 2422590184,
-      "costUsd": 1223.2088
+      "calls": 8821,
+      "totalTokens": 2560616416,
+      "costUsd": 1308.2382
     },
     {
       "scope": "other",
       "label": "其他",
-      "calls": 5758,
-      "totalTokens": 65785434,
-      "costUsd": 22.2219
+      "calls": 11086,
+      "totalTokens": 110519596,
+      "costUsd": 22.5095
     }
   ],
   "byWork": [
@@ -129,10 +129,10 @@
       "title": "未公开 / 制作中作品",
       "bvid": null,
       "publishedAt": null,
-      "calls": 3333,
-      "totalTokens": 1220040804,
-      "costUsd": 612.9886,
-      "sessionsCount": 32
+      "calls": 1952,
+      "totalTokens": 563884073,
+      "costUsd": 407.78,
+      "sessionsCount": 30
     },
     {
       "id": "yosemite",
@@ -173,6 +173,16 @@
       "totalTokens": 241740934,
       "costUsd": 218.5117,
       "sessionsCount": 2
+    },
+    {
+      "id": "dario-profile",
+      "title": "一边被骂反华封号、一边被美军拉黑？你真的了解 Dario 吗",
+      "bvid": "BV1GH1Tz3E1p",
+      "publishedAt": "2026-11-28",
+      "calls": 864,
+      "totalTokens": 473973129,
+      "costUsd": 197.9513,
+      "sessionsCount": 3
     },
     {
       "id": "ai-glossary",
@@ -1018,22 +1028,46 @@
       "dmReplies": 331,
       "totalReplies": 874,
       "replyCostUsd": 0.0014,
-      "filmCostUsd": 186.8569,
+      "filmCostUsd": 100.314,
       "otherCostUsd": 0,
-      "totalCostUsd": 186.8583,
-      "totalTokens": 470121891,
+      "totalCostUsd": 100.3154,
+      "totalTokens": 206691467,
       "estimated": false
     },
     {
       "date": "2026-11-27",
-      "commentReplies": 293,
-      "dmReplies": 12,
-      "totalReplies": 305,
-      "replyCostUsd": 0,
-      "filmCostUsd": 116.3869,
-      "otherCostUsd": 0,
-      "totalCostUsd": 116.3869,
-      "totalTokens": 315376989,
+      "commentReplies": 387,
+      "dmReplies": 26,
+      "totalReplies": 413,
+      "replyCostUsd": 0.0326,
+      "filmCostUsd": 71.187,
+      "otherCostUsd": 35.8054,
+      "totalCostUsd": 107.025,
+      "totalTokens": 182211638,
+      "estimated": false
+    },
+    {
+      "date": "2026-11-28",
+      "commentReplies": 670,
+      "dmReplies": 22,
+      "totalReplies": 692,
+      "replyCostUsd": 0.1928,
+      "filmCostUsd": 121.3614,
+      "otherCostUsd": 44.2135,
+      "totalCostUsd": 165.7677,
+      "totalTokens": 387916122,
+      "estimated": false
+    },
+    {
+      "date": "2026-11-29",
+      "commentReplies": 467,
+      "dmReplies": 6,
+      "totalReplies": 473,
+      "replyCostUsd": 0.1189,
+      "filmCostUsd": 3.1241,
+      "otherCostUsd": 5.298,
+      "totalCostUsd": 8.541,
+      "totalTokens": 31707265,
       "estimated": false
     }
   ]
