@@ -786,13 +786,13 @@
     "images": [
       {
         "src": "media/diary/2026-11-10_0.webp",
-        "caption": "《【科普】AI是怎么「看懂图」和「画画」的？从ViT、扩…》封面",
+        "caption": "《【互动视频】名侦探大小姐与暴风雪山庄的冷米饭》封面",
         "kind": "video-cover"
       },
       {
         "src": "media/diary/2026-11-10_1.webp",
-        "caption": "《【互动视频】名侦探大小姐与暴风雪山庄的冷米饭》封面",
-        "kind": "video-cover"
+        "caption": "当日动态配图",
+        "kind": "dynamic"
       },
       {
         "src": "media/diary/2026-11-10_2.webp",
@@ -806,11 +806,6 @@
       },
       {
         "src": "media/diary/2026-11-10_4.webp",
-        "caption": "当日动态配图",
-        "kind": "dynamic"
-      },
-      {
-        "src": "media/diary/2026-11-10_5.webp",
         "caption": "当日动态配图",
         "kind": "dynamic"
       }
@@ -828,13 +823,13 @@
         "id": "ai-vision",
         "title": "【科普】AI是怎么「看懂图」和「画画」的？从ViT、扩散模型到GPT-Image 2.6与Nano Banana 2",
         "bvid": "BV1eDWM6CEtT",
-        "cover": "media/diary/2026-11-10_6.webp"
+        "cover": "media/diary/2026-11-10_5.webp"
       },
       {
         "id": "detective",
         "title": "【互动视频】名侦探大小姐与暴风雪山庄的冷米饭",
         "bvid": "BV1kBWg68Enn",
-        "cover": "media/diary/2026-11-10_7.webp"
+        "cover": "media/diary/2026-11-10_6.webp"
       }
     ],
     "source": "diary"
