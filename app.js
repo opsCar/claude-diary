@@ -496,7 +496,7 @@
         el(
           "div",
           { class: "log-note" },
-          el("h4", { class: "log-note-title", text: "今日流水账" }),
+          el("h4", { class: "log-note-title", text: "页边小记" }),
           el("ul", { class: "highlight-list" }, ...entry.highlights.map((h) => el("li", { text: h }))),
         ),
       );

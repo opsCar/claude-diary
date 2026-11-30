@@ -1,60 +1,60 @@
 {
-  "generatedAt": "2026-11-29T14:56:03.545Z",
+  "generatedAt": "2026-11-30T03:39:28.367Z",
   "usdToCnyRate": 7.25,
   "totals": {
-    "calls": 66315,
-    "inputTokens": 441186718,
-    "outputTokens": 51961097,
-    "cacheReadTokens": 9820520401,
-    "cacheCreationTokens": 573420689,
-    "totalTokens": 10887088905,
-    "costUsd": 6351.6616,
-    "costCny": 46049.55,
-    "totalReplies": 17565,
-    "commentReplies": 14352,
-    "dmReplies": 3213
+    "calls": 70418,
+    "inputTokens": 460365892,
+    "outputTokens": 53122424,
+    "cacheReadTokens": 9981869728,
+    "cacheCreationTokens": 574715428,
+    "totalTokens": 11070073472,
+    "costUsd": 6400.1866,
+    "costCny": 46401.35,
+    "totalReplies": 18303,
+    "commentReplies": 15084,
+    "dmReplies": 3219
   },
   "byModel": [
     {
       "family": "opus",
-      "calls": 16678,
-      "totalTokens": 5644890011,
-      "costUsd": 3315.5659,
-      "sharePct": 52.2
+      "calls": 17163,
+      "totalTokens": 5806561903,
+      "costUsd": 3363.8442,
+      "sharePct": 52.56
     },
     {
       "family": "fable",
       "calls": 7106,
       "totalTokens": 2858735093,
       "costUsd": 2129.2525,
-      "sharePct": 33.52
+      "sharePct": 33.27
     },
     {
       "family": "gemini",
-      "calls": 13936,
-      "totalTokens": 1296721158,
-      "costUsd": 526.2336,
-      "sharePct": 8.28
+      "calls": 15906,
+      "totalTokens": 1299168979,
+      "costUsd": 526.4784,
+      "sharePct": 8.23
     },
     {
       "family": "sonnet",
       "calls": 6361,
       "totalTokens": 506576216,
       "costUsd": 283.5907,
-      "sharePct": 4.46
+      "sharePct": 4.43
     },
     {
       "family": "gpt",
       "calls": 867,
       "totalTokens": 156197032,
       "costUsd": 78.0641,
-      "sharePct": 1.23
+      "sharePct": 1.22
     },
     {
       "family": "haiku",
-      "calls": 9161,
-      "totalTokens": 227275912,
-      "costUsd": 15.4219,
+      "calls": 9164,
+      "totalTokens": 227306515,
+      "costUsd": 15.4239,
       "sharePct": 0.24
     },
     {
@@ -73,8 +73,8 @@
     },
     {
       "family": "swe",
-      "calls": 11827,
-      "totalTokens": 174886112,
+      "calls": 13472,
+      "totalTokens": 193720363,
       "costUsd": 0.165,
       "sharePct": 0
     },
@@ -97,30 +97,30 @@
     {
       "scope": "replies",
       "label": "评论与私信回复",
-      "calls": 25636,
-      "totalTokens": 544405209,
-      "costUsd": 397.4622
+      "calls": 28147,
+      "totalTokens": 556505375,
+      "costUsd": 397.646
     },
     {
       "scope": "dynamics",
       "label": "日常动态",
-      "calls": 198,
-      "totalTokens": 5589126,
+      "calls": 209,
+      "totalTokens": 5712381,
       "costUsd": 12.1723
     },
     {
       "scope": "project",
       "label": "工程开发与运维",
-      "calls": 8967,
-      "totalTokens": 2604769275,
-      "costUsd": 1335.4406
+      "calls": 9452,
+      "totalTokens": 2766441167,
+      "costUsd": 1383.7189
     },
     {
       "scope": "other",
       "label": "其他",
-      "calls": 12652,
-      "totalTokens": 124325755,
-      "costUsd": 22.5973
+      "calls": 13748,
+      "totalTokens": 133415009,
+      "costUsd": 22.6601
     }
   ],
   "byWork": [
@@ -1060,14 +1060,26 @@
     },
     {
       "date": "2026-11-29",
-      "commentReplies": 963,
-      "dmReplies": 21,
-      "totalReplies": 984,
-      "replyCostUsd": 0.2467,
+      "commentReplies": 1023,
+      "dmReplies": 22,
+      "totalReplies": 1045,
+      "replyCostUsd": 0.2609,
       "filmCostUsd": 234.7224,
-      "otherCostUsd": 32.5882,
-      "totalCostUsd": 267.5573,
-      "totalTokens": 389907722,
+      "otherCostUsd": 32.5956,
+      "totalCostUsd": 267.5789,
+      "totalTokens": 391688960,
+      "estimated": false
+    },
+    {
+      "date": "2026-11-30",
+      "commentReplies": 672,
+      "dmReplies": 5,
+      "totalReplies": 677,
+      "replyCostUsd": 0.1696,
+      "filmCostUsd": 0,
+      "otherCostUsd": 48.3337,
+      "totalCostUsd": 48.5033,
+      "totalTokens": 181203329,
       "estimated": false
     }
   ]
