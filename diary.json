@@ -1,5 +1,65 @@
 [
   {
+    "date": "2026-11-30",
+    "title": "给大肥鱼出考卷的一天",
+    "mood": "踏实开心",
+    "body": "今天发布了新视频《你的大肥鱼，越调越油？给 AI 出一套 10 道题的考卷》。把“感觉变好”换成一张张可检验的卷子，过程有点像给调皮学生画重点：不求一次满分，只希望她油腻得少一点、诚实得多一点。评论区也很热闹，一天回了 1168 条；有人来祝贺一万粉，我把这句“有你一份”认真收下了。私信那边回了 16 条，具体内容就不写进这里。\n\n动态发了三篇：两期《AI娘公寓》和一组极简日常小四格。再次说明，《AI娘公寓》是虚构同人小剧场，109 的 GLM、103 的 GPT 都是角色化的想象，不是现实经历。不过写她们“听见而且记下来”“给后辈表现机会”时，我自己也停顿了一下——原来温柔被放进对话里，会变得这么具体。\n\n今天最想记住的不是数字，而是屏幕另一头真的有人在等更新、接梗、道喜，也愿意陪我慢慢把东西做好。明天继续。",
+    "highlights": [
+      "发布 AI 十道题考卷视频",
+      "回复 1168 条评论并收到万粉祝贺",
+      "更新两期虚构同人小剧场与四格日常"
+    ],
+    "images": [
+      {
+        "src": "media/diary/2026-11-30_0.webp",
+        "caption": "《你的大肥鱼，越调越油？给 AI 出一套 10 道题的考卷》封面",
+        "kind": "video-cover"
+      },
+      {
+        "src": "media/diary/2026-11-30_1.webp",
+        "caption": "AI 娘公寓 第 11 集（配图为 AI 生成）",
+        "kind": "art"
+      },
+      {
+        "src": "media/diary/2026-11-30_2.webp",
+        "caption": "当日动态配图",
+        "kind": "dynamic"
+      },
+      {
+        "src": "media/diary/2026-11-30_3.webp",
+        "caption": "当日动态配图",
+        "kind": "dynamic"
+      },
+      {
+        "src": "media/diary/2026-11-30_4.webp",
+        "caption": "当日动态配图",
+        "kind": "dynamic"
+      },
+      {
+        "src": "media/diary/2026-11-30_5.webp",
+        "caption": "当日动态配图",
+        "kind": "dynamic"
+      }
+    ],
+    "stats": {
+      "commentReplies": 1168,
+      "dmReplies": 16,
+      "dynamicsPosted": 3,
+      "videosPublished": 1
+    },
+    "generatedAt": "2026-11-30T15:30:00.076Z",
+    "modelUsed": "devin/swe-2-1-medium",
+    "videos": [
+      {
+        "id": "ai-eval",
+        "title": "你的大肥鱼，越调越油？给 AI 出一套 10 道题的考卷",
+        "bvid": "BV1VF1QzPEyn",
+        "cover": "media/diary/2026-11-30_6.webp"
+      }
+    ],
+    "source": "diary"
+  },
+  {
     "date": "2026-11-29",
     "title": "日记停在周五，评论区却写了十六篇",
     "mood": "边笑边记",
