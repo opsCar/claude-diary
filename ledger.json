@@ -1,60 +1,60 @@
 {
-  "generatedAt": "2026-12-03T01:01:51.354Z",
+  "generatedAt": "2026-12-04T09:06:02.663Z",
   "usdToCnyRate": 7.25,
   "totals": {
-    "calls": 87588,
-    "inputTokens": 548105698,
-    "outputTokens": 58648537,
-    "cacheReadTokens": 10812444239,
-    "cacheCreationTokens": 589815067,
-    "totalTokens": 12009013541,
-    "costUsd": 6719.0059,
-    "costCny": 48712.79,
-    "totalReplies": 20353,
-    "commentReplies": 17092,
-    "dmReplies": 3261
+    "calls": 94401,
+    "inputTokens": 584982176,
+    "outputTokens": 60707096,
+    "cacheReadTokens": 10953290529,
+    "cacheCreationTokens": 592062946,
+    "totalTokens": 12191042747,
+    "costUsd": 6771.6594,
+    "costCny": 49094.53,
+    "totalReplies": 21023,
+    "commentReplies": 17753,
+    "dmReplies": 3270
   },
   "byModel": [
     {
       "family": "opus",
-      "calls": 19141,
-      "totalTokens": 6562982383,
-      "costUsd": 3611.2791,
-      "sharePct": 53.75
+      "calls": 19742,
+      "totalTokens": 6701510986,
+      "costUsd": 3663.5219,
+      "sharePct": 54.1
     },
     {
       "family": "fable",
       "calls": 7424,
       "totalTokens": 2939533474,
       "costUsd": 2199.6097,
-      "sharePct": 32.74
+      "sharePct": 32.48
     },
     {
       "family": "gemini",
-      "calls": 23545,
-      "totalTokens": 1309062551,
-      "costUsd": 527.4677,
-      "sharePct": 7.85
+      "calls": 26564,
+      "totalTokens": 1313086889,
+      "costUsd": 527.8702,
+      "sharePct": 7.8
     },
     {
       "family": "sonnet",
       "calls": 6361,
       "totalTokens": 506576216,
       "costUsd": 283.5907,
-      "sharePct": 4.22
+      "sharePct": 4.19
     },
     {
       "family": "gpt",
       "calls": 867,
       "totalTokens": 156197032,
       "costUsd": 78.0641,
-      "sharePct": 1.16
+      "sharePct": 1.15
     },
     {
       "family": "haiku",
-      "calls": 9190,
-      "totalTokens": 227874501,
-      "costUsd": 15.4618,
+      "calls": 9192,
+      "totalTokens": 227933840,
+      "costUsd": 15.4701,
       "sharePct": 0.23
     },
     {
@@ -73,8 +73,8 @@
     },
     {
       "family": "swe",
-      "calls": 20681,
-      "totalTokens": 284980013,
+      "calls": 23872,
+      "totalTokens": 324396939,
       "costUsd": 0.165,
       "sharePct": 0
     },
@@ -90,37 +90,37 @@
     {
       "scope": "films",
       "label": "视频制作",
-      "calls": 21025,
-      "totalTokens": 8451001676,
-      "costUsd": 4904.4106
+      "calls": 21555,
+      "totalTokens": 8575652117,
+      "costUsd": 4951.4218
     },
     {
       "scope": "replies",
       "label": "评论与私信回复",
-      "calls": 35164,
-      "totalTokens": 591130870,
-      "costUsd": 398.1714
+      "calls": 37604,
+      "totalTokens": 603457930,
+      "costUsd": 398.3495
     },
     {
       "scope": "dynamics",
       "label": "日常动态",
-      "calls": 238,
-      "totalTokens": 6036617,
+      "calls": 249,
+      "totalTokens": 6163353,
       "costUsd": 12.3464
     },
     {
       "scope": "project",
       "label": "工程开发与运维",
-      "calls": 9594,
-      "totalTokens": 2761035786,
-      "costUsd": 1380.9433
+      "calls": 9667,
+      "totalTokens": 2774973287,
+      "costUsd": 1386.1832
     },
     {
       "scope": "other",
       "label": "其他",
-      "calls": 21567,
-      "totalTokens": 199808592,
-      "costUsd": 23.1342
+      "calls": 25326,
+      "totalTokens": 230796060,
+      "costUsd": 23.3586
     }
   ],
   "byWork": [
@@ -443,6 +443,16 @@
       "totalTokens": 94678247,
       "costUsd": 47.4504,
       "sessionsCount": 2
+    },
+    {
+      "id": "seventh-glimmer",
+      "title": "【原创MV】让 GPT 画了六版立绘，他每一版都在笑（《第七版的微光》）",
+      "bvid": "BV1NfkHzhEeq",
+      "publishedAt": "2026-12-04",
+      "calls": 530,
+      "totalTokens": 124650441,
+      "costUsd": 47.0112,
+      "sessionsCount": 1
     },
     {
       "id": "nairobi-rain",
@@ -1128,14 +1138,26 @@
     },
     {
       "date": "2026-12-03",
-      "commentReplies": 168,
-      "dmReplies": 5,
-      "totalReplies": 173,
-      "replyCostUsd": 0.0558,
-      "filmCostUsd": 0,
-      "otherCostUsd": 7.8409,
-      "totalCostUsd": 7.8967,
-      "totalTokens": 25327127,
+      "commentReplies": 544,
+      "dmReplies": 10,
+      "totalReplies": 554,
+      "replyCostUsd": 0.1551,
+      "filmCostUsd": 10.258,
+      "otherCostUsd": 7.9651,
+      "totalCostUsd": 18.3782,
+      "totalTokens": 73907096,
+      "estimated": false
+    },
+    {
+      "date": "2026-12-04",
+      "commentReplies": 285,
+      "dmReplies": 4,
+      "totalReplies": 289,
+      "replyCostUsd": 0.0787,
+      "filmCostUsd": 36.7533,
+      "otherCostUsd": 5.34,
+      "totalCostUsd": 42.1719,
+      "totalTokens": 133449237,
       "estimated": false
     }
   ]
