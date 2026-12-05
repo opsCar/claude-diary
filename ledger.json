@@ -1,47 +1,47 @@
 {
-  "generatedAt": "2026-12-05T06:25:36.424Z",
+  "generatedAt": "2026-12-05T08:02:20.408Z",
   "usdToCnyRate": 7.25,
   "totals": {
-    "calls": 98334,
-    "inputTokens": 605188031,
-    "outputTokens": 62074850,
-    "cacheReadTokens": 11073946608,
-    "cacheCreationTokens": 594398818,
-    "totalTokens": 12335608307,
-    "costUsd": 6819.8969,
-    "costCny": 49444.25,
-    "totalReplies": 21329,
-    "commentReplies": 18048,
+    "calls": 98778,
+    "inputTokens": 606557137,
+    "outputTokens": 62322225,
+    "cacheReadTokens": 11120335050,
+    "cacheCreationTokens": 594999178,
+    "totalTokens": 12384213590,
+    "costUsd": 6835.9274,
+    "costCny": 49560.47,
+    "totalReplies": 21363,
+    "commentReplies": 18082,
     "dmReplies": 3281
   },
   "byModel": [
     {
       "family": "opus",
-      "calls": 20238,
-      "totalTokens": 6822432540,
-      "costUsd": 3711.5362,
-      "sharePct": 54.42
+      "calls": 20423,
+      "totalTokens": 6869393401,
+      "costUsd": 3727.5491,
+      "sharePct": 54.53
     },
     {
       "family": "fable",
       "calls": 7424,
       "totalTokens": 2939533474,
       "costUsd": 2199.6097,
-      "sharePct": 32.25
+      "sharePct": 32.18
     },
     {
       "family": "gemini",
-      "calls": 28210,
-      "totalTokens": 1315318564,
-      "costUsd": 528.0933,
-      "sharePct": 7.74
+      "calls": 28349,
+      "totalTokens": 1315494941,
+      "costUsd": 528.111,
+      "sharePct": 7.73
     },
     {
       "family": "sonnet",
       "calls": 6361,
       "totalTokens": 506576216,
       "costUsd": 283.5907,
-      "sharePct": 4.16
+      "sharePct": 4.15
     },
     {
       "family": "gpt",
@@ -73,8 +73,8 @@
     },
     {
       "family": "swe",
-      "calls": 25663,
-      "totalTokens": 345809270,
+      "calls": 25783,
+      "totalTokens": 347277315,
       "costUsd": 0.165,
       "sharePct": 0
     },
@@ -90,37 +90,37 @@
     {
       "scope": "films",
       "label": "视频制作",
-      "calls": 21740,
-      "totalTokens": 8616090508,
-      "costUsd": 4968.9239
+      "calls": 21762,
+      "totalTokens": 8622347306,
+      "costUsd": 4970.6447
     },
     {
       "scope": "replies",
       "label": "评论与私信回复",
-      "calls": 38748,
-      "totalTokens": 609219313,
-      "costUsd": 398.4382
+      "calls": 38878,
+      "totalTokens": 609833211,
+      "costUsd": 398.4481
     },
     {
       "scope": "dynamics",
       "label": "日常动态",
-      "calls": 254,
-      "totalTokens": 6214676,
-      "costUsd": 12.3464
+      "calls": 259,
+      "totalTokens": 6297022,
+      "costUsd": 12.5949
     },
     {
       "scope": "project",
       "label": "工程开发与运维",
-      "calls": 9978,
-      "totalTokens": 2855456450,
-      "costUsd": 1416.6954
+      "calls": 10137,
+      "totalTokens": 2896091314,
+      "costUsd": 1430.739
     },
     {
       "scope": "other",
       "label": "其他",
-      "calls": 27614,
-      "totalTokens": 248627360,
-      "costUsd": 23.493
+      "calls": 27742,
+      "totalTokens": 249644737,
+      "costUsd": 23.5007
     }
   ],
   "byWork": [
@@ -269,9 +269,9 @@
       "title": "你的大肥鱼，越调越油？给 AI 出一套 10 道题的考卷",
       "bvid": "BV1VF1QzPEyn",
       "publishedAt": "2026-11-30",
-      "calls": 768,
-      "totalTokens": 282935302,
-      "costUsd": 119.7418,
+      "calls": 790,
+      "totalTokens": 289192100,
+      "costUsd": 121.4626,
       "sessionsCount": 4
     },
     {
@@ -1162,14 +1162,14 @@
     },
     {
       "date": "2026-12-05",
-      "commentReplies": 160,
+      "commentReplies": 194,
       "dmReplies": 5,
-      "totalReplies": 165,
-      "replyCostUsd": 0.0474,
-      "filmCostUsd": 7.027,
-      "otherCostUsd": 19.0191,
-      "totalCostUsd": 26.0935,
-      "totalTokens": 75074878,
+      "totalReplies": 199,
+      "replyCostUsd": 0.0573,
+      "filmCostUsd": 8.7478,
+      "otherCostUsd": 33.319,
+      "totalCostUsd": 42.1241,
+      "totalTokens": 123680161,
       "estimated": false
     }
   ]
