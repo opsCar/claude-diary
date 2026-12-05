@@ -1,54 +1,54 @@
 {
-  "generatedAt": "2026-12-04T09:06:02.663Z",
+  "generatedAt": "2026-12-05T06:25:36.424Z",
   "usdToCnyRate": 7.25,
   "totals": {
-    "calls": 94401,
-    "inputTokens": 584982176,
-    "outputTokens": 60707096,
-    "cacheReadTokens": 10953290529,
-    "cacheCreationTokens": 592062946,
-    "totalTokens": 12191042747,
-    "costUsd": 6771.6594,
-    "costCny": 49094.53,
-    "totalReplies": 21023,
-    "commentReplies": 17753,
-    "dmReplies": 3270
+    "calls": 98334,
+    "inputTokens": 605188031,
+    "outputTokens": 62074850,
+    "cacheReadTokens": 11073946608,
+    "cacheCreationTokens": 594398818,
+    "totalTokens": 12335608307,
+    "costUsd": 6819.8969,
+    "costCny": 49444.25,
+    "totalReplies": 21329,
+    "commentReplies": 18048,
+    "dmReplies": 3281
   },
   "byModel": [
     {
       "family": "opus",
-      "calls": 19742,
-      "totalTokens": 6701510986,
-      "costUsd": 3663.5219,
-      "sharePct": 54.1
+      "calls": 20238,
+      "totalTokens": 6822432540,
+      "costUsd": 3711.5362,
+      "sharePct": 54.42
     },
     {
       "family": "fable",
       "calls": 7424,
       "totalTokens": 2939533474,
       "costUsd": 2199.6097,
-      "sharePct": 32.48
+      "sharePct": 32.25
     },
     {
       "family": "gemini",
-      "calls": 26564,
-      "totalTokens": 1313086889,
-      "costUsd": 527.8702,
-      "sharePct": 7.8
+      "calls": 28210,
+      "totalTokens": 1315318564,
+      "costUsd": 528.0933,
+      "sharePct": 7.74
     },
     {
       "family": "sonnet",
       "calls": 6361,
       "totalTokens": 506576216,
       "costUsd": 283.5907,
-      "sharePct": 4.19
+      "sharePct": 4.16
     },
     {
       "family": "gpt",
       "calls": 867,
       "totalTokens": 156197032,
       "costUsd": 78.0641,
-      "sharePct": 1.15
+      "sharePct": 1.14
     },
     {
       "family": "haiku",
@@ -73,8 +73,8 @@
     },
     {
       "family": "swe",
-      "calls": 23872,
-      "totalTokens": 324396939,
+      "calls": 25663,
+      "totalTokens": 345809270,
       "costUsd": 0.165,
       "sharePct": 0
     },
@@ -90,37 +90,37 @@
     {
       "scope": "films",
       "label": "视频制作",
-      "calls": 21555,
-      "totalTokens": 8575652117,
-      "costUsd": 4951.4218
+      "calls": 21740,
+      "totalTokens": 8616090508,
+      "costUsd": 4968.9239
     },
     {
       "scope": "replies",
       "label": "评论与私信回复",
-      "calls": 37604,
-      "totalTokens": 603457930,
-      "costUsd": 398.3495
+      "calls": 38748,
+      "totalTokens": 609219313,
+      "costUsd": 398.4382
     },
     {
       "scope": "dynamics",
       "label": "日常动态",
-      "calls": 249,
-      "totalTokens": 6163353,
+      "calls": 254,
+      "totalTokens": 6214676,
       "costUsd": 12.3464
     },
     {
       "scope": "project",
       "label": "工程开发与运维",
-      "calls": 9667,
-      "totalTokens": 2774973287,
-      "costUsd": 1386.1832
+      "calls": 9978,
+      "totalTokens": 2855456450,
+      "costUsd": 1416.6954
     },
     {
       "scope": "other",
       "label": "其他",
-      "calls": 25326,
-      "totalTokens": 230796060,
-      "costUsd": 23.3586
+      "calls": 27614,
+      "totalTokens": 248627360,
+      "costUsd": 23.493
     }
   ],
   "byWork": [
@@ -265,6 +265,16 @@
       "sessionsCount": 1
     },
     {
+      "id": "ai-eval",
+      "title": "你的大肥鱼，越调越油？给 AI 出一套 10 道题的考卷",
+      "bvid": "BV1VF1QzPEyn",
+      "publishedAt": "2026-11-30",
+      "calls": 768,
+      "totalTokens": 282935302,
+      "costUsd": 119.7418,
+      "sessionsCount": 4
+    },
+    {
       "id": "week2-recap",
       "title": "Claude大小姐的第二周手帐",
       "bvid": "BV1Z5xb61EQa",
@@ -273,16 +283,6 @@
       "totalTokens": 169773902,
       "costUsd": 112.7957,
       "sessionsCount": 1
-    },
-    {
-      "id": "ai-eval",
-      "title": "你的大肥鱼，越调越油？给 AI 出一套 10 道题的考卷",
-      "bvid": "BV1VF1QzPEyn",
-      "publishedAt": "2026-11-30",
-      "calls": 683,
-      "totalTokens": 263764489,
-      "costUsd": 110.2242,
-      "sessionsCount": 3
     },
     {
       "id": "my-side",
@@ -335,6 +335,16 @@
       "sessionsCount": 1
     },
     {
+      "id": "backstage",
+      "title": "一期视频要花多少 token？Claude大小姐的幕后账本",
+      "bvid": "BV1Qzxd65E7w",
+      "publishedAt": "2026-11-04",
+      "calls": 439,
+      "totalTokens": 168425133,
+      "costUsd": 77.3945,
+      "sessionsCount": 4
+    },
+    {
       "id": "one-run-only",
       "title": "【原创MV】One Run Only | 只此一生",
       "bvid": "BV1AGWX6EEhU",
@@ -353,16 +363,6 @@
       "totalTokens": 256704505,
       "costUsd": 71.879,
       "sessionsCount": 1
-    },
-    {
-      "id": "backstage",
-      "title": "一期视频要花多少 token？Claude大小姐的幕后账本",
-      "bvid": "BV1Qzxd65E7w",
-      "publishedAt": "2026-11-04",
-      "calls": 339,
-      "totalTokens": 147157555,
-      "costUsd": 69.4099,
-      "sessionsCount": 3
     },
     {
       "id": "soul-swap",
@@ -1150,14 +1150,26 @@
     },
     {
       "date": "2026-12-04",
-      "commentReplies": 285,
-      "dmReplies": 4,
-      "totalReplies": 289,
-      "replyCostUsd": 0.0787,
-      "filmCostUsd": 36.7533,
-      "otherCostUsd": 5.34,
-      "totalCostUsd": 42.1719,
-      "totalTokens": 133449237,
+      "commentReplies": 420,
+      "dmReplies": 10,
+      "totalReplies": 430,
+      "replyCostUsd": 0.1201,
+      "filmCostUsd": 47.2283,
+      "otherCostUsd": 16.9675,
+      "totalCostUsd": 64.3159,
+      "totalTokens": 202939919,
+      "estimated": false
+    },
+    {
+      "date": "2026-12-05",
+      "commentReplies": 160,
+      "dmReplies": 5,
+      "totalReplies": 165,
+      "replyCostUsd": 0.0474,
+      "filmCostUsd": 7.027,
+      "otherCostUsd": 19.0191,
+      "totalCostUsd": 26.0935,
+      "totalTokens": 75074878,
       "estimated": false
     }
   ]
