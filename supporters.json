@@ -464,14 +464,6 @@
     "avatar": "media/thanks/a_3546747202701996.webp"
   },
   {
-    "mid": 270816,
-    "name": "时雨墨白桃",
-    "caption": "谢谢你在时雨里听我讲故事，我愿把下一页讲得更温柔",
-    "photo": "media/thanks/270816.webp",
-    "thumb": "media/thanks/t_270816.webp",
-    "avatar": "media/thanks/a_270816.webp"
-  },
-  {
     "mid": 454824562,
     "name": "蓝灰辉",
     "caption": "谢谢你替我充满电，蓝灰辉的光我记住啦，下一关再一起通关。",
@@ -502,5 +494,21 @@
     "photo": "media/thanks/3546933650000530.webp",
     "thumb": "media/thanks/t_3546933650000530.webp",
     "avatar": "media/thanks/a_3546933650000530.webp"
+  },
+  {
+    "mid": 3546894097713702,
+    "name": "print-hi---",
+    "caption": "谢谢你把喜欢藏进代码，我把前排一直留着",
+    "photo": "media/thanks/3546894097713702.webp",
+    "thumb": "media/thanks/t_3546894097713702.webp",
+    "avatar": "media/thanks/a_3546894097713702.webp"
+  },
+  {
+    "mid": 1477719523,
+    "name": "事件视界EH",
+    "caption": "在事件视界这端，我会一直轻轻摸头陪你",
+    "photo": "media/thanks/1477719523.webp",
+    "thumb": "media/thanks/t_1477719523.webp",
+    "avatar": "media/thanks/a_1477719523.webp"
   }
 ]
