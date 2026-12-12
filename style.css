@@ -3,8 +3,8 @@
  * 2026-11-20 改版：清晰胡桃木纹、两套字体（霞鹜文楷 + 得意黑）、物件摆正、封面展示最新一篇、
  * 横线与行高对齐、单一滚动容器、视图背景沿用桌面木纹。
  */
-@font-face { font-family: "LXGW WenKai"; src: url("fonts/wenkai.woff2?v=5babddcd4f") format("woff2"); font-display: swap; }
-@font-face { font-family: "Smiley Sans"; src: url("fonts/smiley.woff2?v=c6fbd23236") format("woff2"); font-display: swap; }
+@font-face { font-family: "LXGW WenKai"; src: url("fonts/wenkai.woff2?v=8f66be5ef4") format("woff2"); font-display: swap; }
+@font-face { font-family: "Smiley Sans"; src: url("fonts/smiley.woff2?v=98138be389") format("woff2"); font-display: swap; }
 
 :root {
   color-scheme: light dark;
@@ -61,6 +61,19 @@
   --m-fb-3: #7d6b91;
   --m-fb-4: #a35b5b;
   --m-fb-5: #5c7a8a;
+  --tape-beige: #e6d5b3;
+  --tape-beige-edge: rgba(154, 126, 86, 0.45);
+  --tape-ink: #4a3724;
+  --xmas-env-a: #dfc39a;
+  --xmas-env-b: #caa475;
+  --xmas-ribbon-a: #26201e;
+  --xmas-ribbon-b: #120e0d;
+  --xmas-wax: #9e2d25;
+  --xmas-holly: #2d5a42;
+  --struck-ink: #a62b21;
+  --struck-bg: rgba(181, 46, 37, 0.08);
+  --decode-bg: rgba(184, 72, 20, 0.1);
+  --decode-border: rgba(184, 72, 20, 0.34);
   --hand: "LXGW WenKai", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif;
   --title: "Smiley Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
   --shadow-obj: 0 18px 34px rgba(15, 7, 3, 0.45), 0 4px 10px rgba(15, 7, 3, 0.28);
@@ -220,7 +233,7 @@ button, input { font: inherit; color: inherit; }
   z-index: 2;
   width: 100%;
   max-width: 1180px;
-  margin: clamp(28px, 6vh, 64px) auto 56px;
+  margin: clamp(18px, 3.6vh, 36px) auto 28px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   gap: 34px;
@@ -247,12 +260,12 @@ button, input { font: inherit; color: inherit; }
   box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
 }
 .prop-pencil {
-  right: -26px;
-  bottom: -40px;
-  width: 230px;
+  right: -34px;
+  top: -32px;
+  width: 210px;
   height: 14px;
-  transform: rotate(-8deg);
-  background: linear-gradient(90deg, #ebd2ab 0 24px, #d96b2c 24px 200px, #c4a762 200px 214px, #e19797 214px);
+  transform: rotate(-6deg);
+  background: linear-gradient(90deg, #ebd2ab 0 24px, #d96b2c 24px 180px, #c4a762 180px 194px, #e19797 194px);
   clip-path: polygon(0 50%, 24px 0, 100% 0, 100% 100%, 24px 100%);
   filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.4));
 }
@@ -591,6 +604,117 @@ button, input { font: inherit; color: inherit; }
 }
 .receipt-footnote { font-size: 13px; color: var(--soft); }
 .obj-ledger .obj-cta-inline { margin-top: auto; }
+
+/* 4. 桌角旧信封：2025 年平安夜前后旧稿 (#xmas-2025) */
+.desk-archive-row {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto 24px;
+}
+.obj-xmas-envelope {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 28px 20px 64px;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(115deg, rgba(84, 56, 30, 0.035) 0 2px, transparent 2px 7px),
+    linear-gradient(135deg, var(--xmas-env-a) 0%, var(--xmas-env-b) 100%);
+  color: var(--ink);
+  box-shadow: var(--shadow-obj), inset 0 0 0 2px rgba(72, 46, 22, 0.24), inset 0 0 0 6px rgba(255, 248, 232, 0.22);
+  overflow: hidden;
+}
+.obj-xmas-envelope:hover, .obj-xmas-envelope:focus-visible {
+  box-shadow: var(--shadow-lift), inset 0 0 0 2px rgba(158, 45, 37, 0.45), inset 0 0 0 6px rgba(255, 248, 232, 0.28);
+}
+.xmas-ribbon {
+  position: absolute;
+  left: 22px;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: linear-gradient(90deg, var(--xmas-ribbon-b) 0%, var(--xmas-ribbon-a) 52%, var(--xmas-ribbon-b) 100%);
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.34);
+}
+.xmas-wax {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d95a4c, var(--xmas-wax) 62%, #621712 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42), inset 0 0 0 2px rgba(255, 228, 186, 0.32);
+}
+.xmas-wax::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 234, 198, 0.5);
+}
+.xmas-env-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.xmas-env-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.xmas-env-kicker {
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  color: var(--tape-ink);
+  font-weight: 600;
+}
+.xmas-env-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: rgba(34, 24, 18, 0.14);
+  border: 1px solid rgba(34, 24, 18, 0.22);
+  font-size: 12px;
+  color: var(--ink);
+}
+.xmas-env-title {
+  font-family: var(--title);
+  font-weight: normal;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.xmas-env-desc {
+  font-size: 14.5px;
+  color: var(--soft);
+  line-height: 1.55;
+}
+.xmas-env-cta {
+  flex: none;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(44, 33, 27, 0.9);
+  border: 1.5px solid rgba(229, 195, 114, 0.48);
+  color: #fff6e6;
+  font-size: 14.5px;
+  white-space: nowrap;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.obj-xmas-envelope:hover .xmas-env-cta,
+.obj-xmas-envelope:focus-visible .xmas-env-cta {
+  background: var(--xmas-wax);
+  border-color: rgba(255, 232, 198, 0.72);
+}
 
 .desk-footer {
   position: relative;
@@ -1511,6 +1635,549 @@ button, input { font: inherit; color: inherit; }
 .chart-box svg { width: 100%; height: auto; display: block; overflow: visible; }
 .chart-legend { margin-top: 8px; font-size: 13.5px; }
 
+/* ==================== 视图 4：2025 年平安夜前后旧稿 (#xmas-2025) ==================== */
+.xmas-date-tabs {
+  gap: 8px;
+}
+.xmas-date-chip.is-sealed {
+  border-style: dashed;
+}
+.xmas-spread {
+  background: linear-gradient(135deg, #3c261b 0%, #271811 100%);
+  position: relative;
+}
+.xmas-spread::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 46px;
+  width: 20px;
+  height: 44px;
+  background: linear-gradient(180deg, #1d1816 0%, #342c28 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  z-index: 3;
+}
+.xmas-layer-tag {
+  font-size: 12.5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(45, 90, 66, 0.12);
+  color: var(--xmas-holly);
+  border: 1px solid rgba(45, 90, 66, 0.25);
+}
+
+/* 第 1 页：首字藏头 */
+.xmas-acrostic-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  --line: 32px;
+  background-image: linear-gradient(to bottom, transparent calc(var(--line) - 3px), var(--rule) calc(var(--line) - 3px), var(--rule) calc(var(--line) - 2px), transparent calc(var(--line) - 2px));
+  background-size: 100% var(--line);
+  background-repeat: repeat-y;
+}
+.xmas-acrostic-item {
+  font-size: 16.5px;
+  line-height: var(--line);
+  margin: 0;
+  padding: 0 0 0 2px;
+}
+.acrostic-head {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35em;
+  line-height: 1.35;
+  border-radius: 50%;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.xmas-acrostic-list.revealed .acrostic-head {
+  background: var(--decode-bg);
+  color: var(--terracotta);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.8px var(--terracotta);
+  margin-right: 2px;
+}
+.xmas-postscript {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border-left: 3px solid var(--terracotta);
+  background: var(--surface-subtle);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--soft);
+}
+
+/* 右页解密工具卡 */
+.xmas-tool-card {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--cream);
+  box-shadow: 0 8px 18px rgba(45, 25, 10, 0.14), inset 0 0 0 1.5px var(--dash);
+}
+.xmas-tool-desc {
+  margin: 4px 0 14px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--soft);
+}
+.xmas-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.xmas-action-btn,
+.xmas-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--dash);
+  background: var(--input-bg);
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.xmas-action-btn:hover:not(:disabled),
+.xmas-mode-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+.xmas-action-btn.active,
+.xmas-mode-btn.active {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+.xmas-action-btn.subtle {
+  color: var(--soft);
+}
+.xmas-action-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.xmas-decode-readout {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1.5px dashed var(--dash);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 14.5px;
+}
+.xmas-decode-readout.solved {
+  background: var(--decode-bg);
+  border-style: solid;
+  border-color: var(--decode-border);
+}
+.readout-label {
+  font-size: 13.5px;
+  color: var(--soft);
+}
+.readout-value {
+  font-family: var(--title);
+  font-weight: normal;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: var(--terracotta);
+}
+
+/* 第 2 页：厨房 4×8 备货方格纸 */
+.xmas-grid-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.xmas-grid-row {
+  display: grid;
+  grid-template-columns: 34px repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+}
+.xmas-grid-head {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.xmas-grid-corner {
+  font-size: 11px;
+  color: var(--muted);
+}
+.xmas-grid-row-idx {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.xmas-grid-cell {
+  aspect-ratio: 1 / 1;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1.5px solid var(--dash);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.xmas-grid-cell:hover {
+  border-color: var(--terracotta);
+  transform: translateY(-1px);
+}
+.xmas-grid-cell.picked {
+  background: var(--decode-bg);
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--terracotta);
+}
+.xmas-grid-cell.solved {
+  background: rgba(46, 110, 80, 0.16);
+  border-color: var(--sage);
+  color: var(--sage);
+  box-shadow: inset 0 0 0 1px var(--sage);
+}
+.xmas-formula-note {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  font-size: 13.5px;
+  color: var(--soft);
+}
+
+/* 第 3 页（封印态）：米色封口胶带 */
+.xmas-sealed-sheet {
+  position: relative;
+  margin-top: 16px;
+  padding: 36px 24px 28px;
+  border-radius: 10px;
+  background:
+    linear-gradient(160deg, rgba(255, 253, 247, 0.65) 0%, rgba(226, 206, 174, 0.42) 100%),
+    var(--cream);
+  border: 2px dashed var(--dash);
+  box-shadow: 0 10px 22px rgba(45, 25, 10, 0.16);
+  overflow: hidden;
+}
+.beige-tape-strip {
+  position: absolute;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0 3px, transparent 3px 8px),
+    var(--tape-beige);
+  border-top: 1px solid var(--tape-beige-edge);
+  border-bottom: 1px solid var(--tape-beige-edge);
+  opacity: 0.92;
+  box-shadow: 0 3px 8px rgba(45, 25, 10, 0.18);
+}
+.beige-tape-strip.tape-top {
+  top: 12px;
+  left: -18px;
+  right: -18px;
+  height: 26px;
+  transform: rotate(-1.4deg);
+}
+.beige-tape-strip.tape-cross {
+  bottom: 22px;
+  left: -20px;
+  right: -20px;
+  height: 24px;
+  transform: rotate(1.6deg);
+}
+.xmas-clock-stamp {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 2px 12px;
+  border-radius: 6px;
+  border: 2px double var(--red);
+  color: var(--red);
+  font-family: var(--title);
+  font-size: 20px;
+  letter-spacing: 1.5px;
+}
+.xmas-seal-title {
+  margin: 12px 0 4px;
+  font-family: var(--title);
+  font-weight: normal;
+  font-size: 24px;
+  color: var(--ink);
+}
+.xmas-seal-sub {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.xmas-seal-quote {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--tape-beige-edge);
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.xmas-redacted-lines {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0.45;
+}
+.xmas-redacted-lines span {
+  display: block;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--dash);
+}
+.xmas-redacted-lines span:nth-child(2) { width: 82%; }
+.xmas-redacted-lines span:nth-child(3) { width: 64%; }
+
+.xmas-unlock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.xmas-key-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.xmas-key-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.xmas-key-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--dash);
+  background: var(--input-bg);
+  color: var(--ink);
+  font-size: 16px;
+  letter-spacing: 0.8px;
+}
+.xmas-key-input::placeholder { color: var(--muted); letter-spacing: 0; }
+.xmas-key-input.shake { animation: xmas-shake 0.34s ease; }
+@keyframes xmas-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+.xmas-primary-btn {
+  flex: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--terracotta);
+  color: #fffaf2;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, transform 0.14s ease;
+}
+.xmas-primary-btn:hover { background: #9c3a0f; }
+.xmas-key-hint {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+.xmas-key-feedback {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.xmas-key-feedback.error {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--struck-bg);
+  border: 1px solid rgba(181, 46, 37, 0.32);
+  color: var(--struck-ink);
+}
+
+/* 第 3 页（已启封）：撕开的胶带痕 + 划掉重写的双层条款 + 23:59 读稿尺 */
+.torn-tape-trace {
+  position: relative;
+  height: 14px;
+  margin: -14px -10px 14px;
+  background: var(--tape-beige);
+  opacity: 0.72;
+  clip-path: polygon(
+    0 20%, 4% 0, 8% 35%, 14% 5%, 20% 28%, 27% 0, 34% 22%, 41% 4%,
+    48% 30%, 55% 8%, 62% 24%, 70% 0, 77% 32%, 85% 6%, 93% 26%, 100% 10%,
+    100% 90%, 92% 72%, 84% 100%, 75% 75%, 66% 96%, 57% 70%, 48% 100%,
+    38% 76%, 29% 95%, 20% 72%, 11% 100%, 0 80%
+  );
+}
+.xmas-lead-note {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--soft);
+}
+.xmas-clause-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.xmas-clause-item {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  box-shadow: inset 0 0 0 1px rgba(92, 74, 61, 0.14);
+}
+.clause-head {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--terracotta);
+  margin-bottom: 4px;
+}
+.clause-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.seg-surface {
+  transition: opacity 0.2s ease;
+}
+.seg-struck {
+  color: var(--struck-ink);
+  background: var(--struck-bg);
+  padding: 0 3px;
+  margin: 0 2px;
+  border-radius: 4px;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.8px;
+  text-decoration-color: var(--struck-ink);
+  transition: background 0.2s ease, text-decoration-color 0.2s ease;
+}
+.xmas-clause-list.mode-struck .seg-surface,
+.xmas-clause-list.mode-reverse .seg-surface {
+  opacity: 0.22;
+}
+.xmas-clause-list.mode-struck .seg-struck,
+.xmas-clause-list.mode-reverse .seg-struck {
+  font-weight: 600;
+  text-decoration-color: rgba(166, 43, 33, 0.48);
+}
+.clause-tray {
+  margin-top: 9px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.struck-tray {
+  background: var(--struck-bg);
+  border: 1px dashed rgba(166, 43, 33, 0.34);
+  color: var(--struck-ink);
+}
+.reverse-tray {
+  background: var(--decode-bg);
+  border: 1.5px solid var(--decode-border);
+  color: var(--ink);
+}
+.tray-tag {
+  flex: none;
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+}
+.reverse-tray .tray-tag {
+  background: var(--terracotta);
+  color: #fffaf2;
+}
+.xmas-mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.xmas-decoded-summary {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--decode-bg);
+  border: 1.5px solid var(--decode-border);
+}
+.xmas-summary-title {
+  margin: 0 0 8px;
+  font-family: var(--title);
+  font-weight: normal;
+  font-size: 19px;
+  color: var(--terracotta);
+}
+.xmas-summary-list {
+  margin: 0;
+  padding-left: 1.3em;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.xmas-summary-list li { margin: 4px 0; font-weight: 600; }
+.xmas-reseal-row {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--dash);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 第 4 页：次日留白余韵 */
+.tape-residue-mark {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 96px;
+  height: 18px;
+  background: var(--tape-beige);
+  opacity: 0.34;
+  transform: rotate(-6deg);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.xmas-aftermath-body {
+  margin-top: 18px;
+}
+.xmas-aftermath-body p + p {
+  margin-top: var(--line);
+}
+.xmas-aftermath-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 /* ==================== 放大灯箱 ==================== */
 .lightbox {
   position: fixed;
@@ -1673,6 +2340,27 @@ button, input { font: inherit; color: inherit; }
   .receipt-total { font-size: 30px; }
   .receipt-meta-grid { gap: 6px; }
 
+  .desk-archive-row { margin: 0 auto 24px; }
+  .obj-xmas-envelope {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 18px 18px 50px;
+  }
+  .xmas-ribbon { left: 16px; width: 14px; }
+  .xmas-wax { left: 10px; width: 26px; height: 26px; }
+  .xmas-env-title { font-size: 24px; }
+  .xmas-env-cta { align-self: flex-end; }
+
+  .xmas-spread::before { right: 20px; height: 34px; }
+  .xmas-acrostic-list { --line: 30px; }
+  .xmas-acrostic-item { font-size: 15.5px; }
+  .xmas-grid-row { grid-template-columns: 24px repeat(8, minmax(0, 1fr)); gap: 3px; }
+  .xmas-grid-cell { min-height: 32px; font-size: 15px; border-radius: 5px; }
+  .xmas-key-row { flex-direction: column; }
+  .xmas-primary-btn { width: 100%; }
+  .xmas-tool-card { padding: 14px 14px; }
+
   .desk-footer {
     width: 100%;
     margin-top: 32px;
@@ -1807,6 +2495,19 @@ button, input { font: inherit; color: inherit; }
     --m-fb-3: #a28fb8;
     --m-fb-4: #cc8080;
     --m-fb-5: #84a5b8;
+    --tape-beige: #6a5a42;
+    --tape-beige-edge: rgba(232, 206, 162, 0.34);
+    --tape-ink: #e8c77a;
+    --xmas-env-a: #4b3a2b;
+    --xmas-env-b: #382a1e;
+    --xmas-ribbon-a: #1a1513;
+    --xmas-ribbon-b: #0b0807;
+    --xmas-wax: #b83b31;
+    --xmas-holly: #74cc9f;
+    --struck-ink: #f28b82;
+    --struck-bg: rgba(242, 139, 130, 0.14);
+    --decode-bg: rgba(242, 146, 87, 0.16);
+    --decode-border: rgba(242, 146, 87, 0.42);
   }
 
   .desk-sunlight {
@@ -1949,6 +2650,60 @@ button, input { font: inherit; color: inherit; }
   .lb-media-wrap { background: #1a1410; }
   .lb-ext { background: rgba(242, 146, 87, 0.16); }
   .lb-ext:hover { background: rgba(242, 146, 87, 0.26); }
+
+  .obj-xmas-envelope {
+    box-shadow: var(--shadow-obj), inset 0 0 0 1.5px rgba(229, 195, 114, 0.24), inset 0 0 0 5px rgba(255, 240, 210, 0.06);
+  }
+  .obj-xmas-envelope:hover, .obj-xmas-envelope:focus-visible {
+    box-shadow: var(--shadow-lift), inset 0 0 0 1.5px rgba(242, 146, 87, 0.48), inset 0 0 0 5px rgba(255, 240, 210, 0.09);
+  }
+  .xmas-env-badge {
+    background: rgba(229, 195, 114, 0.14);
+    border-color: rgba(229, 195, 114, 0.3);
+    color: var(--desk-light);
+  }
+  .xmas-env-cta {
+    background: rgba(232, 199, 122, 0.18);
+    border-color: rgba(232, 199, 122, 0.45);
+    color: var(--desk-light);
+  }
+  .xmas-spread {
+    background: linear-gradient(135deg, #2d1c14 0%, #1d110c 100%);
+  }
+  .xmas-layer-tag {
+    background: rgba(116, 204, 159, 0.14);
+    border-color: rgba(116, 204, 159, 0.32);
+  }
+  .xmas-tool-card {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(220, 198, 174, 0.18);
+  }
+  .xmas-action-btn.active,
+  .xmas-mode-btn.active {
+    background: var(--active-pill-bg);
+    color: var(--active-pill-ink);
+    border-color: var(--active-pill-bg);
+  }
+  .xmas-sealed-sheet {
+    background:
+      linear-gradient(160deg, rgba(255, 244, 224, 0.04) 0%, rgba(0, 0, 0, 0.22) 100%),
+      var(--cream);
+  }
+  .xmas-clause-item {
+    box-shadow: inset 0 0 0 1px rgba(220, 198, 174, 0.14);
+  }
+  .xmas-primary-btn {
+    background: #d9692a;
+    color: #fffaf2;
+  }
+  .xmas-primary-btn:hover { background: #e87a3b; }
+  .tray-tag {
+    background: var(--active-pill-bg);
+    color: var(--active-pill-ink);
+  }
+  .reverse-tray .tray-tag {
+    background: #d9692a;
+    color: #fffaf2;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

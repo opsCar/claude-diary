@@ -163,10 +163,28 @@
   const diaryEntries = readSeed("diary-seed", []);
   const archiveWeeks = readSeed("archive-seed", []);
   const supporters = readSeed("supporters-seed", []);
+  const xmas2025Archive = readSeed("xmas2025-seed", null);
   let ledger = readSeed("ledger-seed", null);
 
+  const XMAS_UNSEAL_STORAGE_KEY = "claude_xmas2025_unsealed";
+  function readXmasUnsealed() {
+    try {
+      return window.sessionStorage.getItem(XMAS_UNSEAL_STORAGE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+  function saveXmasUnsealed(flag) {
+    try {
+      if (flag) window.sessionStorage.setItem(XMAS_UNSEAL_STORAGE_KEY, "1");
+      else window.sessionStorage.removeItem(XMAS_UNSEAL_STORAGE_KEY);
+    } catch {
+      // ignore restricted storage
+    }
+  }
+
   const state = {
-    view: "desk", // "desk" | "diary" | "polaroids" | "ledger"
+    view: "desk", // "desk" | "diary" | "polaroids" | "ledger" | "xmas2025"
     lastTrigger: null,
     diaryTab: "daily", // "daily" | "archive"
     diaryIndex: 0,
@@ -178,6 +196,13 @@
     ledgerWorksExpanded: false,
     ledgerDaysExpanded: false,
     ledgerChartMetric: "replies", // "replies" | "cost"
+    xmasIndex: 0,
+    xmasAcrosticRevealed: false,
+    xmasGridPicked: [],
+    xmasUnsealed: readXmasUnsealed(),
+    xmasKeyDraft: "",
+    xmasKeyError: "",
+    xmasDecodeMode: "original", // "original" | "struck" | "reverse"
     lightbox: {
       open: false,
       items: [],
@@ -193,7 +218,15 @@
     diary: document.getElementById("view-diary"),
     polaroids: document.getElementById("view-polaroids"),
     ledger: document.getElementById("view-ledger"),
+    xmas2025: document.getElementById("view-xmas2025"),
   };
+
+  const xmasScrollEl = document.getElementById("xmas2025-scroll");
+  const xmasTabsEl = document.getElementById("xmas2025-tabs");
+  const xmasSpreadEl = document.getElementById("xmas2025-spread");
+  const xmasStatusEl = document.getElementById("xmas2025-status");
+  const xmasPrevBtn = document.getElementById("xmas2025-prev");
+  const xmasNextBtn = document.getElementById("xmas2025-next");
 
   const diaryScrollEl = document.getElementById("diary-scroll");
   const diaryStripWrap = document.getElementById("diary-strip-wrap");
@@ -246,7 +279,10 @@
   // ==================== 视图切换 ====================
   function openView(name, opts = {}) {
     if (state.lightbox.open) closeLightbox({ restoreFocus: false });
-    const valid = name === "diary" || name === "polaroids" || name === "ledger" ? name : "desk";
+    const valid =
+      name === "diary" || name === "polaroids" || name === "ledger" || name === "xmas2025"
+        ? name
+        : "desk";
     if (opts.trigger) state.lastTrigger = opts.trigger;
     state.view = valid;
 
@@ -271,6 +307,10 @@
       renderLedger();
       if (!opts.fromHash) setHashSilent("ledger");
       announce("已打开透明算力与 API 费用账单");
+    } else if (valid === "xmas2025") {
+      renderXmas2025();
+      if (!opts.fromHash) syncXmasHash();
+      announce("已拆开 2025 年平安夜前后旧稿信封");
     } else {
       if (!opts.fromHash) setHashSilent("");
       announce("已回到 Claude大小姐的书桌");
@@ -1278,6 +1318,632 @@
     ledgerContainer.replaceChildren(el("div", { class: "ledger-wrap" }, heroCard, modelCard, worksCard, dailyCard));
   }
 
+  // ==================== 视图 4：2025 年平安夜前后旧稿 (#xmas-2025) ====================
+  function normalizeXmas2025Key(raw) {
+    const halfWidth = String(raw ?? "")
+      .replace(/\u3000/g, " ")
+      .replace(/[\uFF01-\uFF5E]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
+    return halfWidth.replace(/[\s\-‐‑‒–—―−_·•]+/g, "").toUpperCase();
+  }
+
+  function fnv1a32Hex(str, seed) {
+    let h = seed >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, "0");
+  }
+
+  function hashXmas2025Key(normalizedKey) {
+    const payload = `claude-xmas2025-tape:${normalizedKey}`;
+    return fnv1a32Hex(payload, 0x811c9dc5) + fnv1a32Hex(`${payload}:2359`, 0x9e3779b1);
+  }
+
+  function verifyXmas2025Key(input, expectedDigest) {
+    const norm = normalizeXmas2025Key(input);
+    if (!norm || !expectedDigest) return false;
+    return hashXmas2025Key(norm) === String(expectedDigest).trim().toLowerCase();
+  }
+
+  function extractAcrostic(lines) {
+    return (lines || []).map((line) => [...String(line || "").trim()][0] || "").join("");
+  }
+
+  function formatGroupedText(text, breakAt) {
+    const chars = [...String(text || "")];
+    if (!breakAt || chars.length <= breakAt) return chars.join("");
+    return `${chars.slice(0, breakAt).join("")} · ${chars.slice(breakAt).join("")}`;
+  }
+
+  function extractStruckChunks(segments) {
+    return (segments || []).filter((s) => Boolean(s.struck)).map((s) => String(s.text || ""));
+  }
+
+  function decodeReversedStruckClause(segments) {
+    return extractStruckChunks(segments).reverse().join("");
+  }
+
+  function xmasPages() {
+    return Array.isArray(xmas2025Archive?.pages) ? xmas2025Archive.pages : [];
+  }
+
+  function syncXmasHash() {
+    const pages = xmasPages();
+    const page = pages[state.xmasIndex];
+    const base = xmas2025Archive?.routeBase || "xmas-2025";
+    setHashSilent(page && state.xmasIndex > 0 ? `${base}/${page.date}` : base);
+  }
+
+  function resetXmasScroll() {
+    if (xmasScrollEl) xmasScrollEl.scrollTop = 0;
+  }
+
+  function buildXmasMetaRow(page, extraBadge) {
+    const dateText = page.timeStamp
+      ? `${page.date} ${weekdayFor(page.date)} · ${page.timeStamp}`
+      : `${page.date} ${weekdayFor(page.date)}`.trim();
+    return el(
+      "div",
+      { class: "diary-meta-row" },
+      el("span", { class: "date-stamp", text: dateText }),
+      el("span", { class: "mood-pill", text: `心情：${page.mood || "记事"}` }),
+      page.weather ? el("span", { class: "mood-pill", text: page.weather }) : null,
+      extraBadge ? el("span", { class: "xmas-layer-tag", text: extraBadge }) : null,
+    );
+  }
+
+  function buildXmasMarginNote(title, notes) {
+    return el(
+      "div",
+      { class: "log-note" },
+      el("h4", { class: "log-note-title", text: title }),
+      el("ul", { class: "highlight-list" }, ...(notes || []).map((n) => el("li", { text: n }))),
+    );
+  }
+
+  function buildXmasSticker(src) {
+    return el("img", {
+      class: "page-sticker",
+      src: src || "media/s/chibi_writing.webp",
+      alt: "",
+      loading: "lazy",
+      decoding: "async",
+      width: 88,
+      height: 88,
+    });
+  }
+
+  function renderXmasAcrosticPage(page) {
+    const decoded = extractAcrostic(page.acrosticLines);
+    const formatted = formatGroupedText(decoded, page.acrosticGroupBreak || 4);
+
+    const linesList = el(
+      "ol",
+      { class: `xmas-acrostic-list${state.xmasAcrosticRevealed ? " revealed" : ""}` },
+      ...page.acrosticLines.map((line) => {
+        const chars = [...line];
+        const head = chars[0] || "";
+        const rest = chars.slice(1).join("");
+        return el(
+          "li",
+          { class: "xmas-acrostic-item" },
+          el("span", { class: "acrostic-head", text: head }),
+          el("span", { class: "acrostic-rest", text: rest }),
+        );
+      }),
+    );
+
+    const leftPage = el(
+      "div",
+      { class: "book-page left xmas-page" },
+      buildXmasMetaRow(page, page.layerBadge),
+      el("h3", { class: "diary-title" }, el("span", { class: "hl", text: page.title })),
+      el("div", { class: "diary-body" }, el("p", { text: page.intro })),
+      linesList,
+      el("p", { class: "xmas-postscript", text: page.postscript }),
+    );
+
+    const toolCard = el(
+      "div",
+      { class: "xmas-tool-card" },
+      el("h4", { class: "right-section-title", text: "铅笔圈记 · 首字暗语" }),
+      el("p", { class: "xmas-tool-desc", text: page.acrosticPrompt }),
+      el(
+        "div",
+        { class: "xmas-tool-actions" },
+        el("button", {
+          type: "button",
+          class: `xmas-action-btn${state.xmasAcrosticRevealed ? " active" : ""}`,
+          "aria-pressed": String(state.xmasAcrosticRevealed),
+          text: state.xmasAcrosticRevealed ? "收起铅笔圈记" : "铅笔轻圈首字",
+          onClick: () => {
+            state.xmasAcrosticRevealed = !state.xmasAcrosticRevealed;
+            renderXmas2025({ animate: false });
+            announce(state.xmasAcrosticRevealed ? `已圈出八行首字：${formatted}` : "已还原原稿页迹");
+          },
+        }),
+      ),
+      el(
+        "div",
+        { class: `xmas-decode-readout${state.xmasAcrosticRevealed ? " solved" : ""}`, role: "status", "aria-live": "polite" },
+        el("span", { class: "readout-label", text: state.xmasAcrosticRevealed ? "竖读首字：" : "竖读待确认：" }),
+        el("strong", { class: "readout-value", text: state.xmasAcrosticRevealed ? formatted : "□ □ □ □ · □ □ □ □" }),
+      ),
+    );
+
+    const rightPage = el(
+      "div",
+      { class: "book-page right xmas-page" },
+      toolCard,
+      buildXmasMarginNote(page.marginTitle, page.marginNotes),
+      buildXmasSticker(page.sticker),
+    );
+
+    return [leftPage, rightPage];
+  }
+
+  function renderXmasGridPage(page) {
+    const leftPage = el(
+      "div",
+      { class: "book-page left xmas-page" },
+      buildXmasMetaRow(page, page.layerBadge),
+      el("h3", { class: "diary-title" }, el("span", { class: "hl", text: page.title })),
+      el("div", { class: "diary-body" }, ...(page.body || []).map((p) => el("p", { text: p }))),
+    );
+
+    const targetKeys = (page.gridCoords || []).map(([r, c]) => `${r}-${c}`);
+    const targetSet = new Set(targetKeys);
+    const pickedSet = new Set(state.xmasGridPicked);
+    const allMatched =
+      targetKeys.length > 0 &&
+      pickedSet.size === targetSet.size &&
+      targetKeys.every((k) => pickedSet.has(k));
+
+    const rowChars = (page.gridRows || []).map((r) => [...r]);
+    const charAtKey = (key) => {
+      const [r, c] = key.split("-").map(Number);
+      return rowChars[r - 1]?.[c - 1] || "";
+    };
+
+    const gridCols = Math.max(1, ...rowChars.map((r) => r.length));
+    const gridTable = el("div", { class: "xmas-grid-wrap", role: "group", "aria-label": page.gridTitle });
+    const headerRow = el(
+      "div",
+      { class: "xmas-grid-row xmas-grid-head" },
+      el("span", { class: "xmas-grid-corner", "aria-hidden": "true", text: "行\\格" }),
+      ...Array.from({ length: gridCols }, (_, i) => el("span", { class: "xmas-grid-col-idx", text: String(i + 1) })),
+    );
+    gridTable.appendChild(headerRow);
+
+    rowChars.forEach((chars, rIdx) => {
+      const rNum = rIdx + 1;
+      const rowNode = el(
+        "div",
+        { class: "xmas-grid-row" },
+        el("span", { class: "xmas-grid-row-idx", text: String(rNum) }),
+        ...chars.map((ch, cIdx) => {
+          const cNum = cIdx + 1;
+          const key = `${rNum}-${cNum}`;
+          const picked = pickedSet.has(key);
+          return el("button", {
+            type: "button",
+            class: `xmas-grid-cell${picked ? " picked" : ""}${allMatched && picked ? " solved" : ""}`,
+            "aria-pressed": String(picked),
+            "aria-label": `第 ${rNum} 行第 ${cNum} 格：${ch}`,
+            title: `${rNum}-${cNum} · ${ch}`,
+            text: ch,
+            onClick: () => {
+              if (pickedSet.has(key)) {
+                state.xmasGridPicked = state.xmasGridPicked.filter((k) => k !== key);
+              } else {
+                state.xmasGridPicked = [...state.xmasGridPicked, key];
+              }
+              renderXmas2025({ animate: false });
+            },
+          });
+        }),
+      );
+      gridTable.appendChild(rowNode);
+    });
+
+    const displayChars = allMatched
+      ? formatGroupedText(targetKeys.map(charAtKey).join(""), page.gridGroupBreak || 4)
+      : state.xmasGridPicked.length
+        ? state.xmasGridPicked.map(charAtKey).join(" ")
+        : "尚未点选方格";
+
+    const gridCard = el(
+      "div",
+      { class: "xmas-tool-card xmas-grid-card" },
+      el("h4", { class: "right-section-title", text: page.gridTitle }),
+      el("p", { class: "xmas-tool-desc", text: page.gridSubtitle }),
+      gridTable,
+      el("p", { class: "xmas-formula-note", text: page.gridFormulaNote }),
+      el(
+        "div",
+        { class: "xmas-tool-actions" },
+        el("button", {
+          type: "button",
+          class: `xmas-action-btn${allMatched ? " active" : ""}`,
+          text: "按配比自动圈格",
+          onClick: () => {
+            state.xmasGridPicked = [...targetKeys];
+            renderXmas2025({ animate: false });
+            announce(`已按配比圈出：${formatGroupedText(targetKeys.map(charAtKey).join(""), page.gridGroupBreak || 4)}`);
+          },
+        }),
+        el("button", {
+          type: "button",
+          class: "xmas-action-btn subtle",
+          disabled: state.xmasGridPicked.length === 0,
+          text: "清空重选",
+          onClick: () => {
+            state.xmasGridPicked = [];
+            renderXmas2025({ animate: false });
+            announce("已清空方格圈选");
+          },
+        }),
+      ),
+      el(
+        "div",
+        { class: `xmas-decode-readout${allMatched ? " solved" : ""}`, role: "status", "aria-live": "polite" },
+        el("span", { class: "readout-label", text: allMatched ? "已对上配比：" : "当前挑出的字：" }),
+        el("strong", { class: "readout-value", text: displayChars }),
+      ),
+    );
+
+    const rightPage = el(
+      "div",
+      { class: "book-page right xmas-page" },
+      gridCard,
+      buildXmasMarginNote(page.marginTitle, page.marginNotes),
+      buildXmasSticker(page.sticker),
+    );
+
+    return [leftPage, rightPage];
+  }
+
+  function renderXmasSealedPage(page) {
+    if (!state.xmasUnsealed) {
+      const seal = page.seal;
+      const sealedSheet = el(
+        "div",
+        { class: "xmas-sealed-sheet" },
+        el("span", { class: "beige-tape-strip tape-top", "aria-hidden": "true" }),
+        el("span", { class: "beige-tape-strip tape-cross", "aria-hidden": "true" }),
+        el("div", { class: "xmas-clock-stamp", text: page.timeStamp || "23:59" }),
+        el("h4", { class: "xmas-seal-title", text: seal.sealTitle }),
+        el("p", { class: "xmas-seal-sub", text: seal.sealSubtitle }),
+        el("blockquote", { class: "xmas-seal-quote", text: seal.sealNote }),
+        el(
+          "div",
+          { class: "xmas-redacted-lines", "aria-hidden": "true" },
+          el("span"),
+          el("span"),
+          el("span"),
+        ),
+      );
+
+      const leftPage = el(
+        "div",
+        { class: "book-page left xmas-page" },
+        buildXmasMetaRow(page, page.layerBadgeSealed),
+        el("h3", { class: "diary-title" }, el("span", { class: "hl", text: page.title })),
+        sealedSheet,
+      );
+
+      const inputEl = el("input", {
+        id: "xmas-key-input",
+        class: "xmas-key-input",
+        type: "text",
+        value: state.xmasKeyDraft,
+        placeholder: seal.inputPlaceholder,
+        autocomplete: "off",
+        spellcheck: "false",
+        "aria-describedby": "xmas-key-hint xmas-key-feedback",
+        onInput: (ev) => {
+          state.xmasKeyDraft = ev.currentTarget.value;
+          if (state.xmasKeyError) {
+            state.xmasKeyError = "";
+            const fb = document.getElementById("xmas-key-feedback");
+            if (fb) {
+              fb.textContent = "";
+              fb.classList.remove("error");
+            }
+          }
+        },
+      });
+
+      const feedbackEl = el("p", {
+        id: "xmas-key-feedback",
+        class: `xmas-key-feedback${state.xmasKeyError ? " error" : ""}`,
+        role: "status",
+        "aria-live": "polite",
+        text: state.xmasKeyError || "",
+      });
+
+      const formEl = el(
+        "form",
+        {
+          class: "xmas-unlock-form",
+          novalidate: true,
+          onSubmit: (ev) => {
+            ev.preventDefault();
+            const raw = inputEl.value;
+            state.xmasKeyDraft = raw;
+            const norm = normalizeXmas2025Key(raw);
+            if (!norm) {
+              state.xmasKeyError = "胶带纹丝不动——还没填暗号呢。试着填上五份礼物签角落的那串货号吧。";
+              feedbackEl.textContent = state.xmasKeyError;
+              feedbackEl.classList.add("error");
+              restartAnimation(inputEl, "shake");
+              inputEl.focus();
+              announce(state.xmasKeyError);
+              return;
+            }
+            if (norm === "2359" || norm === "23:59") {
+              state.xmasKeyError = "「23:59」是客厅挂钟停住的时刻；撕开胶带要填五份回礼贴纸角落那一串货号，撕开后才用得上停钟的读法哦。";
+              feedbackEl.textContent = state.xmasKeyError;
+              feedbackEl.classList.add("error");
+              restartAnimation(inputEl, "shake");
+              inputEl.focus();
+              announce(state.xmasKeyError);
+              return;
+            }
+            if (verifyXmas2025Key(raw, seal.sealKeyDigest)) {
+              state.xmasUnsealed = true;
+              state.xmasKeyError = "";
+              state.xmasKeyDraft = "";
+              saveXmasUnsealed(true);
+              renderXmas2025({ animate: true });
+              announce("米色封口胶带已撕开，展开 2025 年平安夜折页");
+              const firstModeBtn = xmasSpreadEl?.querySelector(".xmas-mode-btn");
+              if (firstModeBtn) firstModeBtn.focus();
+              return;
+            }
+            state.xmasKeyError = "胶带没有松动，这串货号好像不太对（提示：去看看平安夜五份礼物贴纸角落印着的统一货号，格式为两位字母数字 + 四位数字 + 两位数字）。";
+            feedbackEl.textContent = state.xmasKeyError;
+            feedbackEl.classList.add("error");
+            restartAnimation(inputEl, "shake");
+            inputEl.focus();
+            announce(state.xmasKeyError);
+          },
+        },
+        el("label", { class: "xmas-key-label", for: "xmas-key-input", text: seal.inputLabel }),
+        el(
+          "div",
+          { class: "xmas-key-row" },
+          inputEl,
+          el("button", { type: "submit", class: "xmas-primary-btn", text: seal.submitLabel }),
+        ),
+        el("p", { id: "xmas-key-hint", class: "xmas-key-hint", text: seal.hintLine }),
+        feedbackEl,
+      );
+
+      const rightPage = el(
+        "div",
+        { class: "book-page right xmas-page" },
+        el(
+          "div",
+          { class: "xmas-tool-card xmas-unlock-card" },
+          el("h4", { class: "right-section-title", text: "启封米色封口胶带" }),
+          formEl,
+        ),
+        buildXmasSticker(page.sticker),
+      );
+
+      return [leftPage, rightPage];
+    }
+
+    // 已撕开胶带：展示双层「划掉重写条款 + 23:59 逆序译码」
+    const u = page.unsealed;
+    const mode = state.xmasDecodeMode;
+    const clausesList = el(
+      "ol",
+      { class: `xmas-clause-list mode-${mode}` },
+      ...(u.clauses || []).map((cl) => {
+        const struckForward = extractStruckChunks(cl.segments);
+        const decodedLine = decodeReversedStruckClause(cl.segments);
+
+        const segNodes = (cl.segments || []).map((seg) =>
+          seg.struck
+            ? el("del", { class: "seg-struck", text: seg.text })
+            : el("span", { class: "seg-surface", text: seg.text }),
+        );
+
+        let subTray = null;
+        if (mode === "struck") {
+          subTray = el(
+            "div",
+            { class: "clause-tray struck-tray" },
+            el("span", { class: "tray-tag", text: "划掉原序" }),
+            el("span", { class: "tray-text", text: struckForward.join("  /  ") }),
+          );
+        } else if (mode === "reverse") {
+          subTray = el(
+            "div",
+            { class: "clause-tray reverse-tray" },
+            el("span", { class: "tray-tag", text: "23:59 逆读" }),
+            el("strong", { class: "tray-text", text: decodedLine }),
+          );
+        }
+
+        return el(
+          "li",
+          { class: "xmas-clause-item" },
+          el("div", { class: "clause-head", text: cl.indexLabel }),
+          el("p", { class: "clause-body" }, ...segNodes),
+          subTray,
+        );
+      }),
+    );
+
+    const leftPage = el(
+      "div",
+      { class: "book-page left xmas-page xmas-unsealed-page" },
+      el("div", { class: "torn-tape-trace", "aria-hidden": "true" }),
+      buildXmasMetaRow(page, page.layerBadgeOpen),
+      el("h3", { class: "diary-title" }, el("span", { class: "hl", text: page.title })),
+      el("p", { class: "xmas-lead-note", text: u.lead }),
+      clausesList,
+      el("p", { class: "xmas-postscript", text: u.postscript }),
+    );
+
+    const makeModeBtn = (key, label) =>
+      el("button", {
+        type: "button",
+        class: `xmas-mode-btn${mode === key ? " active" : ""}`,
+        "aria-pressed": String(mode === key),
+        text: label,
+        onClick: () => {
+          if (state.xmasDecodeMode === key) return;
+          state.xmasDecodeMode = key;
+          renderXmas2025({ animate: false });
+          announce(`已切换到「${label}」视图`);
+        },
+      });
+
+    const summaryCard =
+      mode === "reverse"
+        ? el(
+            "div",
+            { class: "xmas-decoded-summary", role: "region", "aria-label": "逆序拼出的五句悄悄话" },
+            el("h5", { class: "xmas-summary-title", text: "按 23:59 倒着拼出的五句悄悄话" }),
+            el(
+              "ol",
+              { class: "xmas-summary-list" },
+              ...(u.clauses || []).map((cl) => el("li", { text: decodeReversedStruckClause(cl.segments) })),
+            ),
+          )
+        : null;
+
+    const decoderPanel = el(
+      "div",
+      { class: "xmas-tool-card xmas-decoder-panel" },
+      el("h4", { class: "right-section-title", text: "23:59 读稿尺 · 划字倒念" }),
+      el("p", { class: "xmas-tool-desc", text: u.decoderHint }),
+      el(
+        "div",
+        { class: "xmas-mode-group", role: "group", "aria-label": "平安夜折页读稿模式" },
+        makeModeBtn("original", "原稿展开"),
+        makeModeBtn("struck", "只看划掉的字"),
+        makeModeBtn("reverse", "按 23:59 逆序拼读"),
+      ),
+      summaryCard,
+      el(
+        "div",
+        { class: "xmas-reseal-row" },
+        el("button", {
+          type: "button",
+          class: "xmas-action-btn subtle",
+          text: "重新贴回米色胶带",
+          onClick: () => {
+            state.xmasUnsealed = false;
+            state.xmasDecodeMode = "original";
+            state.xmasKeyError = "";
+            saveXmasUnsealed(false);
+            renderXmas2025({ animate: true });
+            announce("已重新贴回米色封口胶带");
+          },
+        }),
+      ),
+    );
+
+    const rightPage = el(
+      "div",
+      { class: "book-page right xmas-page" },
+      decoderPanel,
+      buildXmasMarginNote(u.marginTitle, u.marginNotes),
+      buildXmasSticker(page.sticker),
+    );
+
+    return [leftPage, rightPage];
+  }
+
+  function renderXmasAftermathPage(page) {
+    const leftPage = el(
+      "div",
+      { class: "book-page left xmas-page xmas-aftermath-page" },
+      el("div", { class: "tape-residue-mark", "aria-hidden": "true" }),
+      buildXmasMetaRow(page, page.layerBadge),
+      el("h3", { class: "diary-title" }, el("span", { class: "hl", text: page.title })),
+      el("div", { class: "diary-body xmas-aftermath-body" }, ...(page.body || []).map((p) => el("p", { text: p }))),
+    );
+
+    const rightPage = el(
+      "div",
+      { class: "book-page right xmas-page xmas-aftermath-right" },
+      buildXmasMarginNote(page.marginTitle, page.marginNotes),
+      buildXmasSticker(page.sticker),
+    );
+
+    return [leftPage, rightPage];
+  }
+
+  function renderXmas2025(opts = { animate: true }) {
+    const pages = xmasPages();
+    if (!xmasSpreadEl || !pages.length) return;
+
+    state.xmasIndex = Math.max(0, Math.min(pages.length - 1, state.xmasIndex));
+    const page = pages[state.xmasIndex];
+
+    if (xmasTabsEl) {
+      xmasTabsEl.replaceChildren(
+        ...pages.map((p, idx) => {
+          const active = idx === state.xmasIndex;
+          const sealTag =
+            p.kind === "sealed" ? (state.xmasUnsealed ? " · 已启封" : " · 胶带封印") : "";
+          const label = p.timeStamp
+            ? `${p.shortLabel} · ${p.timeStamp}${sealTag}`
+            : `${p.shortLabel} ${weekdayFor(p.date)}`;
+          return el("button", {
+            type: "button",
+            role: "tab",
+            class: `chip-btn xmas-date-chip${active ? " active" : ""}${p.kind === "sealed" && !state.xmasUnsealed ? " is-sealed" : ""}`,
+            "aria-selected": String(active),
+            "aria-current": active ? "true" : undefined,
+            text: label,
+            onClick: () => {
+              if (state.xmasIndex === idx) return;
+              state.xmasIndex = idx;
+              renderXmas2025({ animate: true });
+              resetXmasScroll();
+              syncXmasHash();
+              announce(`切换到 ${p.date} 平安夜旧稿`);
+            },
+          });
+        }),
+      );
+    }
+
+    let spreadPages;
+    if (page.kind === "acrostic") spreadPages = renderXmasAcrosticPage(page);
+    else if (page.kind === "grid") spreadPages = renderXmasGridPage(page);
+    else if (page.kind === "sealed") spreadPages = renderXmasSealedPage(page);
+    else spreadPages = renderXmasAftermathPage(page);
+
+    xmasSpreadEl.replaceChildren(...spreadPages);
+    if (opts.animate !== false) restartAnimation(xmasSpreadEl, "turn");
+
+    if (xmasPrevBtn) xmasPrevBtn.disabled = state.xmasIndex <= 0;
+    if (xmasNextBtn) xmasNextBtn.disabled = state.xmasIndex >= pages.length - 1;
+    if (xmasStatusEl) {
+      xmasStatusEl.textContent = `${page.shortLabel} · ${state.xmasIndex + 1} / ${pages.length}`;
+    }
+  }
+
+  function stepXmas(delta) {
+    const pages = xmasPages();
+    const next = Math.max(0, Math.min(pages.length - 1, state.xmasIndex + delta));
+    if (next === state.xmasIndex) return;
+    state.xmasIndex = next;
+    renderXmas2025({ animate: true });
+    resetXmasScroll();
+    syncXmasHash();
+    announce(`已翻到 ${pages[next].date} 平安夜旧稿`);
+  }
+
   // ==================== 通用放大灯箱 ====================
   function renderLightbox() {
     const { items, index } = state.lightbox;
@@ -1362,6 +2028,30 @@
       openView("ledger", { fromHash: true, skipFocus });
       return;
     }
+    const xmasMatch = /^(?:xmas-2025|xmas2025)(?:\/(.+))?$/i.exec(h);
+    if (xmasMatch) {
+      const sub = (xmasMatch[1] || "").trim();
+      const pages = xmasPages();
+      if (sub) {
+        const idx = pages.findIndex(
+          (p) => p.date === sub || p.id === sub || p.shortLabel === sub || p.date.endsWith(sub),
+        );
+        state.xmasIndex = idx >= 0 ? idx : 0;
+      } else {
+        state.xmasIndex = 0;
+      }
+      openView("xmas2025", { fromHash: true, skipFocus });
+      return;
+    }
+    const directXmasDate = /^(?:diary\/)?(2025-12-2[2-5])$/.exec(h);
+    if (directXmasDate) {
+      const idx = xmasPages().findIndex((p) => p.date === directXmasDate[1]);
+      if (idx >= 0) {
+        state.xmasIndex = idx;
+        openView("xmas2025", { fromHash: true, skipFocus });
+        return;
+      }
+    }
     if (h === "w1" || h.startsWith("w1-") || h === "diary/w1") {
       state.diaryTab = "archive";
       state.archiveIndex = 0;
@@ -1417,6 +2107,8 @@
   for (const b of diaryNextBtns) if (b) b.addEventListener("click", () => stepDiary(1));
   for (const b of albumPrevBtns) if (b) b.addEventListener("click", () => stepAlbum(-1));
   for (const b of albumNextBtns) if (b) b.addEventListener("click", () => stepAlbum(1));
+  if (xmasPrevBtn) xmasPrevBtn.addEventListener("click", () => stepXmas(-1));
+  if (xmasNextBtn) xmasNextBtn.addEventListener("click", () => stepXmas(1));
   if (lbPrevBtn) lbPrevBtn.addEventListener("click", () => stepLightbox(-1));
   if (lbNextBtn) lbNextBtn.addEventListener("click", () => stepLightbox(1));
 
@@ -1473,6 +2165,14 @@
       } else if (ev.key === "ArrowRight") {
         ev.preventDefault();
         stepAlbum(1);
+      }
+    } else if (state.view === "xmas2025") {
+      if (ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        stepXmas(-1);
+      } else if (ev.key === "ArrowRight") {
+        ev.preventDefault();
+        stepXmas(1);
       }
     }
   });
@@ -1531,6 +2231,7 @@
 
   attachSingleFingerSwipe(diarySpreadEl, () => stepDiary(-1), () => stepDiary(1));
   attachSingleFingerSwipe(albumSpreadEl, () => stepAlbum(-1), () => stepAlbum(1));
+  attachSingleFingerSwipe(xmasSpreadEl, () => stepXmas(-1), () => stepXmas(1));
   attachSingleFingerSwipe(lbEl, () => stepLightbox(-1), () => stepLightbox(1));
 
   // 断点切换（matchMedia 与 CSS @media (max-width: 899px) 1:1 对齐）
