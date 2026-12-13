@@ -976,7 +976,7 @@
         el(
           "div",
           { class: "kpi-box primary" },
-          el("div", { class: "kpi-label", text: "等效官方 API 总费用" }),
+          el("div", { class: "kpi-label", text: "等效 API 总费用" }),
           el("div", { class: "kpi-value", text: fmtUsd(t.costUsd) }),
           nowrapPieces("kpi-sub", [`折合约 ${fmtCny(t.costCny)}`]),
         ),
@@ -1009,7 +1009,7 @@
       ),
       el("p", {
         class: "ledger-note",
-        text: "口径说明：统计覆盖本机 Devin CLI 与 Claude Code 全部文本模型调用（按官方公开 API 标价折算等效费用；不包含 gpt-image 生图、TTS 配音与 Suno 作曲等外部多媒体费用）。多作品同会话按制作阶段拆分归因；私信仅统计匿名聚合条数，绝不收录私信原文或充电金额；早期已清理的一次性回复沙箱按实测均值保守估算并显式标出「含估算」。",
+        text: `账单汇总本机 Devin CLI、Claude Code${ledger.codex ? "、Codex" : ""} 和日常运营中与本项目相关的文本模型调用。费用按 API 标价折算，未单独定价的版本按同档模型估算，不代表订阅实付金额。生图、配音和作曲费用不计入。多部作品共用会话时按制作阶段拆分。私信只展示汇总条数，不公开正文或充电金额。早期缺失的回复用量按实测均值估算，标为「含估算」。`,
       }),
     );
 
@@ -1059,6 +1059,14 @@
       el("div", { class: "section-head" }, el("div", null, el("h3", { text: "模型占比与用途分布" }), el("p", { class: "section-sub", text: "按等效费用计算各模型家族占比，下方按用途拆分" }))),
       modelBar,
       modelLegend,
+      ledger.codex && nowrapPieces("ledger-note", [
+        "Codex 主会话与子智能体",
+        `${fmtInt(ledger.codex.calls)} 次调用`,
+        `${fmtTokens(ledger.codex.totalTokens)} Token`,
+        `等效费用约 ${fmtUsd(ledger.codex.costUsd)}`,
+        "按标准 API 价格折算",
+        "已计入 GPT 和总计",
+      ]),
       scopeGrid,
     );
 
