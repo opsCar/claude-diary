@@ -1,65 +1,65 @@
 {
-  "generatedAt": "2026-12-17T14:00:23.297Z",
+  "generatedAt": "2026-12-20T02:16:24.190Z",
   "usdToCnyRate": 7.25,
   "totals": {
-    "calls": 182178,
-    "inputTokens": 1003584580,
-    "outputTokens": 94026844,
-    "cacheReadTokens": 18682288518,
-    "cacheCreationTokens": 638462018,
-    "totalTokens": 20418361960,
-    "costUsd": 11080.6887,
-    "costCny": 80334.99,
-    "totalReplies": 26266,
-    "commentReplies": 22893,
-    "dmReplies": 3373
+    "calls": 191504,
+    "inputTokens": 1045310564,
+    "outputTokens": 96433003,
+    "cacheReadTokens": 19103365881,
+    "cacheCreationTokens": 641568491,
+    "totalTokens": 20886677939,
+    "costUsd": 11316.9935,
+    "costCny": 82048.2,
+    "totalReplies": 27073,
+    "commentReplies": 23692,
+    "dmReplies": 3381
   },
   "codex": {
-    "calls": 36541,
-    "totalTokens": 5409783827,
-    "costUsd": 3239.2036
+    "calls": 38307,
+    "totalTokens": 5724861263,
+    "costUsd": 3449.0911
   },
   "byModel": [
     {
       "family": "opus",
-      "calls": 25312,
-      "totalTokens": 8304600561,
-      "costUsd": 4214.2843,
-      "sharePct": 38.03
+      "calls": 25331,
+      "totalTokens": 8305898634,
+      "costUsd": 4215.1882,
+      "sharePct": 37.25
     },
     {
       "family": "gpt",
-      "calls": 37733,
-      "totalTokens": 5567039715,
-      "costUsd": 3323.4003,
-      "sharePct": 29.99
+      "calls": 40362,
+      "totalTokens": 5992004262,
+      "costUsd": 3558.3151,
+      "sharePct": 31.44
     },
     {
       "family": "fable",
       "calls": 9387,
       "totalTokens": 3723686792,
       "costUsd": 2707.2331,
-      "sharePct": 24.43
+      "sharePct": 23.92
     },
     {
       "family": "gemini",
-      "calls": 48274,
-      "totalTokens": 1343906886,
-      "costUsd": 530.9522,
-      "sharePct": 4.79
+      "calls": 51793,
+      "totalTokens": 1348744086,
+      "costUsd": 531.4359,
+      "sharePct": 4.7
     },
     {
       "family": "sonnet",
       "calls": 6371,
       "totalTokens": 509101235,
       "costUsd": 285.0601,
-      "sharePct": 2.57
+      "sharePct": 2.52
     },
     {
       "family": "haiku",
-      "calls": 9199,
-      "totalTokens": 227995628,
-      "costUsd": 15.4752,
+      "calls": 9200,
+      "totalTokens": 228014701,
+      "costUsd": 15.4777,
       "sharePct": 0.14
     },
     {
@@ -78,15 +78,15 @@
     },
     {
       "family": "swe",
-      "calls": 45498,
-      "totalTokens": 718687783,
+      "calls": 48645,
+      "totalTokens": 755203054,
       "costUsd": 0.165,
       "sharePct": 0
     },
     {
       "family": "compactor",
-      "calls": 102,
-      "totalTokens": 10159239,
+      "calls": 113,
+      "totalTokens": 10841054,
       "costUsd": 0,
       "sharePct": 0
     }
@@ -95,37 +95,37 @@
     {
       "scope": "films",
       "label": "视频制作",
-      "calls": 37059,
-      "totalTokens": 11696166499,
-      "costUsd": 6311.0196
+      "calls": 38735,
+      "totalTokens": 12149217739,
+      "costUsd": 6569.6423
     },
     {
       "scope": "replies",
       "label": "评论与私信回复",
-      "calls": 56532,
-      "totalTokens": 780038651,
-      "costUsd": 399.7926
+      "calls": 59283,
+      "totalTokens": 793352503,
+      "costUsd": 399.9726
     },
     {
       "scope": "dynamics",
       "label": "日常动态",
-      "calls": 353,
-      "totalTokens": 8342777,
+      "calls": 370,
+      "totalTokens": 8529959,
       "costUsd": 12.6795
     },
     {
       "scope": "project",
       "label": "工程开发与运维",
-      "calls": 38284,
-      "totalTokens": 7455894976,
-      "costUsd": 4326.2182
+      "calls": 39059,
+      "totalTokens": 7429334238,
+      "costUsd": 4299.3085
     },
     {
       "scope": "other",
       "label": "其他",
-      "calls": 49950,
-      "totalTokens": 477919057,
-      "costUsd": 30.9788
+      "calls": 54057,
+      "totalTokens": 506243500,
+      "costUsd": 35.3906
     }
   ],
   "byWork": [
@@ -134,20 +134,30 @@
       "title": "未公开 / 制作中作品",
       "bvid": null,
       "publishedAt": null,
-      "calls": 13992,
-      "totalTokens": 3091413069,
-      "costUsd": 1568.1265,
-      "sessionsCount": 141
+      "calls": 14051,
+      "totalTokens": 3102181254,
+      "costUsd": 1570.2384,
+      "sessionsCount": 142
     },
     {
       "id": "yosemite",
       "title": "【互动视频】目标 Yosemite：和Claude等人一起旅游",
       "bvid": "BV1sLsQ6nEtm",
       "publishedAt": "2026-11-18",
-      "calls": 1966,
-      "totalTokens": 593432209,
-      "costUsd": 418.3342,
-      "sessionsCount": 13
+      "calls": 1728,
+      "totalTokens": 542304821,
+      "costUsd": 380.3213,
+      "sessionsCount": 12
+    },
+    {
+      "id": "decision-model",
+      "title": "Decision Model：我脑子中的另一种AI",
+      "bvid": "BV1WQUazBEJN",
+      "publishedAt": "2026-12-18",
+      "calls": 1623,
+      "totalTokens": 447609871,
+      "costUsd": 286.103,
+      "sessionsCount": 4
     },
     {
       "id": "p-bloom-v2",
@@ -627,6 +637,16 @@
       "calls": 64,
       "totalTokens": 11855747,
       "costUsd": 9.906,
+      "sessionsCount": 1
+    },
+    {
+      "id": "render-gp",
+      "title": "我嫌渲染太慢，让Claude帮我提速了四倍",
+      "bvid": "BV1zsUVzVEUq",
+      "publishedAt": "2026-12-19",
+      "calls": 232,
+      "totalTokens": 45800572,
+      "costUsd": 8.4207,
       "sessionsCount": 1
     },
     {
@@ -1373,22 +1393,58 @@
       "dmReplies": 3,
       "totalReplies": 246,
       "replyCostUsd": 0.0611,
-      "filmCostUsd": 117.2738,
-      "otherCostUsd": 622.2266,
+      "filmCostUsd": 249.0487,
+      "otherCostUsd": 490.4517,
       "totalCostUsd": 739.5615,
       "totalTokens": 981006132,
       "estimated": false
     },
     {
       "date": "2026-12-17",
-      "commentReplies": 201,
-      "dmReplies": 5,
-      "totalReplies": 206,
-      "replyCostUsd": 0.0453,
-      "filmCostUsd": 30.9949,
-      "otherCostUsd": 206.0345,
-      "totalCostUsd": 237.0747,
-      "totalTokens": 398848541,
+      "commentReplies": 225,
+      "dmReplies": 7,
+      "totalReplies": 232,
+      "replyCostUsd": 0.0526,
+      "filmCostUsd": 145.2329,
+      "otherCostUsd": 133.7186,
+      "totalCostUsd": 279.0041,
+      "totalTokens": 467211563,
+      "estimated": false
+    },
+    {
+      "date": "2026-12-18",
+      "commentReplies": 302,
+      "dmReplies": 6,
+      "totalReplies": 308,
+      "replyCostUsd": 0.0702,
+      "filmCostUsd": 2.0773,
+      "otherCostUsd": 168.2161,
+      "totalCostUsd": 170.3635,
+      "totalTokens": 263886771,
+      "estimated": false
+    },
+    {
+      "date": "2026-12-19",
+      "commentReplies": 377,
+      "dmReplies": 0,
+      "totalReplies": 377,
+      "replyCostUsd": 0.0794,
+      "filmCostUsd": 10.5325,
+      "otherCostUsd": 10.8759,
+      "totalCostUsd": 21.4879,
+      "totalTokens": 115524478,
+      "estimated": false
+    },
+    {
+      "date": "2026-12-20",
+      "commentReplies": 96,
+      "dmReplies": 0,
+      "totalReplies": 96,
+      "replyCostUsd": 0.0232,
+      "filmCostUsd": 0,
+      "otherCostUsd": 2.5009,
+      "totalCostUsd": 2.5241,
+      "totalTokens": 20541708,
       "estimated": false
     }
   ]
