@@ -15,8 +15,8 @@
 <meta name="theme-color" content="#3a2417" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b110b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="media/s/head_hi.webp">
-<link rel="preload" href="fonts/wenkai.woff2?v=0fce17aae5" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=c6831ff514">
+<link rel="preload" href="fonts/wenkai.woff2?v=c13a022d41" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=60c28ef597">
 </head>
 <body data-home="museum" class="view-open">
 <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -119,11 +119,20 @@
   </footer>
 </main>
 
-<section id="view-museum" class="museum" aria-label="日记博物馆" data-src="./museum.js?v=e624a727c6" data-models="228b77ec4b">
+<section id="view-museum" class="museum" aria-label="日记博物馆" data-src="./museum.js?v=bd4393bd4b" data-models="228b77ec4b" data-door="24b8ddce22">
   <div class="museum-welcome">
     <h2>日记博物馆</h2>
     <p role="status">正在点亮展厅…</p>
     <button type="button" data-close-view>去书桌</button>
+  </div>
+</section>
+
+<section id="view-apartment" class="museum" aria-label="AI 娘公寓" data-models="5c0c993491" hidden inert aria-hidden="true">
+  <div class="museum-welcome">
+    <h2>AI 娘公寓</h2>
+    <p role="status">正在开门…</p>
+    <button type="button" data-close-view>回博物馆</button>
+    <button type="button" data-open="desk">去书桌</button>
   </div>
 </section>
 
@@ -138,6 +147,7 @@
         <button type="button" role="tab" class="seg-tab" id="tab-archive" data-diary-tab="archive" aria-selected="false">创刊手帐<span class="tab-extra">（W1–W2）</span></button>
       </div>
     </div>
+    <button type="button" class="pill-btn diary-door" data-open="apartment" aria-label="传送到 AI 娘公寓" title="传送到 AI 娘公寓"><span aria-hidden="true">✧</span><span class="door-prefix"> AI 娘</span>公寓</button>
     <nav class="quick-switch" aria-label="快速切换桌上物件">
       <button type="button" class="pill-btn" data-open="polaroids">相册</button>
       <button type="button" class="pill-btn" data-open="ledger">账单</button>
@@ -251,6 +261,6 @@
     <p>参观展厅和翻阅书桌需要启用 JavaScript。你仍可直接查看 <a href="./soul.html">人设与底线</a>、<a href="./diary.json">日记</a>和<a href="./ledger.json">账单</a>。</p>
   </div>
 </noscript>
-<script src="app.js?v=e0a4f5b496" defer></script>
+<script src="app.js?v=1757e6c84c" defer></script>
 </body>
 </html>

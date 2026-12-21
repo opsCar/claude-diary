@@ -1,4 +1,4 @@
-// 日记博物馆与书桌 · 公开静态站交互脚本
+// 日记博物馆、公寓与书桌 · 公开静态站交互脚本
 // 安全约定：零 unescaped innerHTML（全部使用 DOM API + textContent / createElementNS），严格遵守 CSP。
 (() => {
   "use strict";
@@ -168,8 +168,8 @@
   const home = document.body.dataset.home === "museum" ? "museum" : "desk";
 
   const state = {
-    view: home, // "desk" | "museum" | "diary" | "polaroids" | "ledger"
-    returnToMuseum: false,
+    view: home, // "desk" | "museum" | "apartment" | "diary" | "polaroids" | "ledger"
+    returnView: "desk",
     lastTrigger: null,
     diaryTab: "daily", // "daily" | "archive"
     diaryIndex: 0,
@@ -195,6 +195,7 @@
   const deskEl = document.getElementById("desk");
   const views = {
     museum: document.getElementById("view-museum"),
+    apartment: document.getElementById("view-apartment"),
     diary: document.getElementById("view-diary"),
     polaroids: document.getElementById("view-polaroids"),
     ledger: document.getElementById("view-ledger"),
@@ -249,9 +250,10 @@
   }
 
   // ==================== 视图切换 ====================
-  let museum = null;
-  let museumLoading = false;
-  const museumWelcome = views.museum?.querySelector(".museum-welcome");
+  let currentWorld = null;
+  const loadingWorlds = new Set();
+  const apartmentAvailable = Boolean(views.apartment?.dataset.models);
+  const isWorld = (name) => name === "museum" || (name === "apartment" && apartmentAvailable);
 
   function selectVolume(month = "") {
     const date = diaryEntries[state.diaryIndex]?.date;
@@ -262,8 +264,9 @@
     document.querySelector("#tab-daily .tab-extra").textContent = "（" + diaryEntries.length + " 篇）";
   }
 
-  function visitFromMuseum(kind, value) {
-    if (state.view !== "museum") return;
+  function visitFromWorld(kind, value) {
+    if (!isWorld(state.view)) return;
+    if (kind === "apartment" && apartmentAvailable) return openView("apartment");
     if (kind === "desk") return openView("desk");
     if (kind === "photo") return showPhoto(supporters, value, document.activeElement);
     if (kind === "month" || kind === "entry") {
@@ -284,70 +287,86 @@
     }
   }
 
-  async function enterMuseum() {
-    if (museum) return museum.resume();
-    if (museumLoading || !museumWelcome) return;
-    museumLoading = true;
-    const status = museumWelcome.querySelector("[role=status]");
-    status.textContent = "正在点亮展厅…";
+  function releaseWorld() {
+    if (!currentWorld) return;
+    const { instance, name } = currentWorld;
+    currentWorld = null;
+    instance.dispose();
+    views[name].querySelector(".museum-welcome").hidden = false;
+  }
+
+  // A story may open the diary. Keep that camera while reading, release the GPU on portal changes.
+  async function enterWorld(name) {
+    if (currentWorld?.name === name) return currentWorld.instance.resume();
+    const view = views[name];
+    const welcome = view.querySelector(".museum-welcome");
+    if (loadingWorlds.has(name) || !welcome) return;
+    loadingWorlds.add(name);
+    const isHome = name === "apartment";
+    const status = welcome.querySelector("[role=status]");
+    status.textContent = isHome ? "正在开门…" : "正在点亮展厅…";
+    function unavailable() {
+      welcome.hidden = false;
+      status.textContent = "当前无法打开 3D " + (isHome ? "公寓" : "展厅") + "。请启用图形加速，或回到书桌阅读。";
+      if (state.view === name && !state.lightbox.open) welcome.querySelector("button").focus();
+    }
     try {
       const module = await import(views.museum.dataset.src);
       await Promise.allSettled([document.fonts.load('20px "Smiley Sans"'), document.fonts.load('20px "LXGW WenKai"')]);
-      if (state.view !== "museum") return;
-      museum = module.mountMuseum(views.museum, {
-        diaries: allDiaries, supporters, ledger, visit: visitFromMuseum, announce,
-      });
-      const currentMuseum = museum;
-      views.museum.querySelector("canvas").addEventListener("webglcontextlost", () => {
-        if (museum !== currentMuseum) return;
-        museum = null;
-        currentMuseum.dispose();
-        museumWelcome.hidden = false;
-        status.textContent = "当前无法打开 3D 展厅。请启用图形加速，或回到书桌阅读。";
-        if (state.view === "museum" && !state.lightbox.open) museumWelcome.querySelector("button").focus();
+      if (state.view !== name) return;
+      const instance = isHome
+        ? module.mountApartment(view, {
+          diaries: allDiaries, announce,
+          exit: () => openView(home),
+          selectEpisode: (n) => { if (state.view === "apartment") setHashSilent(n ? "apartment/" + n : "apartment"); },
+          readDiary: (date) => visitFromWorld("entry", date),
+        })
+        : module.mountMuseum(view, {
+          diaries: allDiaries, supporters, ledger, visit: visitFromWorld, announce, apartmentAvailable,
+        });
+      currentWorld = { name, instance };
+      view.querySelector("canvas").addEventListener("webglcontextlost", () => {
+        if (currentWorld?.instance !== instance) return;
+        releaseWorld();
+        unavailable();
       }, { once: true });
-      museumWelcome.hidden = true;
-      museum.resume();
+      welcome.hidden = true;
+      instance.resume();
     } catch (error) {
-      if (state.view !== "museum") return;
-      console.warn("3D 展厅载入失败", error);
-      museumWelcome.hidden = false;
-      status.textContent = "当前无法打开 3D 展厅。请启用图形加速，或回到书桌阅读。";
-      museumWelcome.querySelector("button").focus();
+      if (state.view !== name) return;
+      console.warn("3D 场景载入失败", error);
+      releaseWorld();
+      unavailable();
     } finally {
-      museumLoading = false;
+      loadingWorlds.delete(name);
     }
   }
 
   function closeView() {
-    openView(state.returnToMuseum && state.view !== "museum" ? "museum" : "desk");
+    const target = state.view === "apartment" ? home : state.view === "museum" ? "desk" : state.returnView;
+    openView(target);
   }
 
   function openView(name, opts = {}) {
     if (state.lightbox.open) closeLightbox({ restoreFocus: false });
-    const valid =
-      name === "diary" || name === "polaroids" || name === "ledger" || name === "museum"
-        ? name
-        : "desk";
+    const valid = ["diary", "polaroids", "ledger"].includes(name) || isWorld(name) ? name : "desk";
     if (opts.trigger && state.view === "desk") state.lastTrigger = opts.trigger;
-    if (valid !== "museum") museum?.pause();
-    if (valid === "desk" || (opts.fromHash && valid !== "museum")) {
-      if (diaryEntries !== allDiaries) selectVolume();
-      state.returnToMuseum = false;
-      if (museum) {
-        museum.dispose();
-        museum = null;
-        museumWelcome.hidden = false;
-      }
+    if (currentWorld && currentWorld.name !== valid) {
+      if (isWorld(valid) || valid === "desk" || opts.fromHash) releaseWorld();
+      else currentWorld.instance.pause();
     }
-    if (valid === "museum") state.returnToMuseum = true;
+    if (valid === "desk" || (opts.fromHash && !isWorld(valid))) {
+      if (diaryEntries !== allDiaries) selectVolume();
+      state.returnView = "desk";
+    }
+    if (isWorld(valid)) state.returnView = valid;
     for (const btn of document.querySelectorAll(".stage-bar [data-close-view]")) {
-      const back = state.returnToMuseum ? "返回展厅" : "回到书桌";
+      const back = state.returnView === "apartment" ? "返回公寓" : state.returnView === "museum" ? "返回展厅" : "回到书桌";
       btn.setAttribute("aria-label", back);
       btn.querySelector(".back-label").textContent = back;
     }
     state.view = valid;
-    document.title = valid === "museum" ? "日记博物馆 · Claude大小姐的日记本" : deskTitle;
+    document.title = valid === "apartment" ? "AI 娘公寓 · Claude大小姐的日记本" : valid === "museum" ? "日记博物馆 · Claude大小姐的日记本" : deskTitle;
 
     document.body.classList.toggle("view-open", valid !== "desk");
     setHiddenInert(deskEl, valid !== "desk");
@@ -355,11 +374,11 @@
       setHiddenInert(node, k !== valid);
     }
 
-    if (valid === "museum") {
-      if (!opts.fromHash) setHashSilent("museum");
+    if (isWorld(valid)) {
+      if (!opts.fromHash) setHashSilent(valid);
       if (diaryEntries !== allDiaries) selectVolume();
-      void enterMuseum();
-      announce("已进入日记博物馆");
+      void enterWorld(valid);
+      announce(valid === "apartment" ? "已进入 AI 娘公寓" : "已进入日记博物馆");
     } else if (valid === "diary") {
       renderDiary();
       if (!opts.fromHash) syncDiaryHash();
@@ -381,7 +400,7 @@
       if (valid === "desk") {
         const target = state.lastTrigger || deskEl.querySelector(".museum-entry, [data-open]");
         target?.focus({ preventScroll: true });
-      } else if (valid !== "museum" || !museum) {
+      } else if (!isWorld(valid) || !currentWorld) {
         const backBtn = views[valid]?.querySelector("[data-close-view]");
         if (backBtn) backBtn.focus();
       }
@@ -1418,7 +1437,7 @@
 
   function openLightbox(items, index, trigger) {
     if (!items || !items.length || !lbEl) return;
-    if (state.view === "museum") museum?.pause();
+    if (isWorld(state.view)) currentWorld?.instance.pause();
     state.lightbox = { open: true, items, index: Math.max(0, Math.min(items.length - 1, index)), trigger };
     renderLightbox();
     if (state.view !== "desk" && views[state.view]) {
@@ -1442,7 +1461,7 @@
     if (opts.restoreFocus && trigger && typeof trigger.focus === "function") {
       trigger.focus();
     }
-    if (opts.restoreFocus && state.view === "museum") museum?.resume();
+    if (opts.restoreFocus && isWorld(state.view)) currentWorld?.instance.resume();
   }
 
   function stepLightbox(delta) {
@@ -1465,6 +1484,12 @@
       return;
     }
     if (diaryEntries !== allDiaries) selectVolume();
+    const chapter = /^apartment\/(\d{1,5})$/.exec(h);
+    if ((h === "apartment" || chapter) && apartmentAvailable) {
+      openView("apartment", { fromHash: true, skipFocus });
+      if (chapter && currentWorld?.name === "apartment") currentWorld.instance.showEpisode(Number(chapter[1]));
+      return;
+    }
     if (h === "desk") {
       openView("desk", { fromHash: true, skipFocus });
       return;
@@ -1556,7 +1581,7 @@
       if (state.lightbox.open) {
         ev.preventDefault();
         closeLightbox({ restoreFocus: true });
-      } else if (state.view !== "desk" && !(state.view === "museum" && museum?.escape())) {
+      } else if (state.view !== "desk" && !(isWorld(state.view) && currentWorld?.instance.escape())) {
         ev.preventDefault();
         closeView();
       }
@@ -1684,7 +1709,7 @@
       .then((fresh) => {
         if (fresh && fresh.totals && fresh.generatedAt !== ledger?.generatedAt) {
           ledger = fresh;
-          museum?.updateLedger(fresh);
+          if (currentWorld?.name === "museum") currentWorld.instance.updateLedger(fresh);
           if (state.view === "ledger") renderLedger();
         }
       })
