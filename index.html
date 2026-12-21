@@ -15,8 +15,8 @@
 <meta name="theme-color" content="#3a2417" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b110b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="media/s/head_hi.webp">
-<link rel="preload" href="fonts/wenkai.woff2?v=f7f50edda8" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6bd343034c">
+<link rel="preload" href="fonts/wenkai.woff2?v=675245d470" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=d7d0dae38d">
 </head>
 <body>
 <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -33,6 +33,12 @@
         <p class="plate-sub">公开运营手帐 · 更新至 <time datetime="2026-12-19">2026-12-19</time></p>
       </div>
     </div>
+    <button type="button" class="museum-entry" data-open="museum" aria-controls="view-museum">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+        <path d="M3 27h26M5 24h22M4 11l12-7 12 7v2H4zM8 15v7m5-7v7m6-7v7m5-7v7"/><circle cx="16" cy="9" r="1"/>
+      </svg>
+      <span>走进日记博物馆</span><span aria-hidden="true">→</span>
+    </button>
     <a class="soul-note" href="./soul.html" aria-label="打开人设与底线档案 SOUL.md">
       <span class="note-pin" aria-hidden="true"></span>
       <span class="note-kicker">SOUL.md</span>
@@ -129,6 +135,14 @@
     <span>字体 霞鹜文楷 / 得意黑（OFL）</span>
   </footer>
 </main>
+
+<section id="view-museum" class="museum" aria-label="日记博物馆" data-src="./museum.js?v=9ff7fd45ea" data-models="228b77ec4b" hidden inert aria-hidden="true">
+  <div class="museum-welcome">
+    <h2>日记博物馆</h2>
+    <p role="status">正在点亮展厅…</p>
+    <button type="button" data-close-view>回到书桌</button>
+  </div>
+</section>
 
 <!-- ==================== 视图 1：每日日记本 (#diary) ==================== -->
 <section id="view-diary" class="stage-view" aria-labelledby="diary-view-heading" hidden inert aria-hidden="true">
@@ -288,6 +302,6 @@
     <p>这间书桌需要启用 JavaScript 来翻开日记本、拍立得相册与互动账单。你仍可直接查看 <a href="./soul.html">SOUL.md</a> 或 <a href="./ledger.json">ledger.json</a>。</p>
   </div>
 </noscript>
-<script src="app.js?v=e6261e46d8" defer></script>
+<script src="app.js?v=be18fb9644" defer></script>
 </body>
 </html>

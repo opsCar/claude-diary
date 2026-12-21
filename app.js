@@ -160,7 +160,8 @@
   }
 
   // ==================== 数据与状态 ====================
-  const diaryEntries = readSeed("diary-seed", []);
+  const allDiaries = readSeed("diary-seed", []);
+  let diaryEntries = allDiaries;
   const archiveWeeks = readSeed("archive-seed", []);
   const supporters = readSeed("supporters-seed", []);
   const xmas2025Archive = readSeed("xmas2025-seed", null);
@@ -184,7 +185,8 @@
   }
 
   const state = {
-    view: "desk", // "desk" | "diary" | "polaroids" | "ledger" | "xmas2025"
+    view: "desk", // "desk" | "museum" | "diary" | "polaroids" | "ledger" | "xmas2025"
+    returnToMuseum: false,
     lastTrigger: null,
     diaryTab: "daily", // "daily" | "archive"
     diaryIndex: 0,
@@ -213,8 +215,10 @@
 
   // ==================== 核心 DOM 引用 ====================
   const announcer = document.getElementById("announcer");
+  const deskTitle = document.title;
   const deskEl = document.getElementById("desk");
   const views = {
+    museum: document.getElementById("view-museum"),
     diary: document.getElementById("view-diary"),
     polaroids: document.getElementById("view-polaroids"),
     ledger: document.getElementById("view-ledger"),
@@ -277,14 +281,104 @@
   }
 
   // ==================== 视图切换 ====================
+  let museum = null;
+  let museumLoading = false;
+  const museumWelcome = views.museum?.querySelector(".museum-welcome");
+
+  function selectVolume(month = "") {
+    const date = diaryEntries[state.diaryIndex]?.date;
+    diaryEntries = month ? allDiaries.filter((entry) => entry.date.slice(0, 7) === month) : allDiaries;
+    state.diaryIndex = Math.max(0, diaryEntries.findIndex((d) => d.date === date));
+    document.getElementById("diary-view-heading").textContent =
+      month ? month.slice(0, 4) + " 年 " + Number(month.slice(5)) + " 月" : "日记本";
+    document.querySelector("#tab-daily .tab-extra").textContent = "（" + diaryEntries.length + " 篇）";
+  }
+
+  function visitFromMuseum(kind, value) {
+    if (state.view !== "museum") return;
+    if (kind === "desk") return openView("desk");
+    if (kind === "photo") return showPhoto(supporters, value, document.activeElement);
+    if (kind === "month" || kind === "entry") {
+      const date = String(value || "");
+      selectVolume(date.slice(0, 7));
+      state.diaryTab = "daily";
+      state.diaryIndex = Math.max(0, diaryEntries.findIndex((d) => d.date === date));
+      resetDiaryScroll();
+      openView("diary");
+    } else if (kind === "album") {
+      state.albumPage = Math.floor((value || 0) / albumPerPage());
+      state.albumQuery = albumSearchEl.value = "";
+      albumScrollEl.scrollTop = 0;
+      openView("polaroids");
+    } else if (kind === "ledger") {
+      openView("ledger");
+      ledgerContainer.closest(".stage-scroll").scrollTop = 0;
+    }
+  }
+
+  async function enterMuseum() {
+    if (museum) return museum.resume();
+    if (museumLoading || !museumWelcome) return;
+    museumLoading = true;
+    const status = museumWelcome.querySelector("[role=status]");
+    status.textContent = "正在点亮展厅…";
+    try {
+      const module = await import(views.museum.dataset.src);
+      await Promise.allSettled([document.fonts.load('20px "Smiley Sans"'), document.fonts.load('20px "LXGW WenKai"')]);
+      if (state.view !== "museum") return;
+      museum = module.mountMuseum(views.museum, {
+        diaries: allDiaries, supporters, ledger, visit: visitFromMuseum, announce,
+      });
+      const currentMuseum = museum;
+      views.museum.querySelector("canvas").addEventListener("webglcontextlost", () => {
+        if (museum !== currentMuseum) return;
+        museum = null;
+        currentMuseum.dispose();
+        museumWelcome.hidden = false;
+        status.textContent = "当前无法打开 3D 展厅。请启用图形加速，或回到书桌阅读。";
+        if (state.view === "museum" && !state.lightbox.open) museumWelcome.querySelector("button").focus();
+      }, { once: true });
+      museumWelcome.hidden = true;
+      museum.resume();
+    } catch (error) {
+      console.warn("3D 展厅载入失败", error);
+      museumWelcome.hidden = false;
+      status.textContent = "当前无法打开 3D 展厅。请启用图形加速，或回到书桌阅读。";
+      museumWelcome.querySelector("button").focus();
+    } finally {
+      museumLoading = false;
+    }
+  }
+
+  function closeView() {
+    openView(state.returnToMuseum && state.view !== "museum" ? "museum" : "desk");
+  }
+
   function openView(name, opts = {}) {
     if (state.lightbox.open) closeLightbox({ restoreFocus: false });
     const valid =
-      name === "diary" || name === "polaroids" || name === "ledger" || name === "xmas2025"
+      name === "diary" || name === "polaroids" || name === "ledger" || name === "xmas2025" || name === "museum"
         ? name
         : "desk";
-    if (opts.trigger) state.lastTrigger = opts.trigger;
+    if (opts.trigger && state.view === "desk") state.lastTrigger = opts.trigger;
+    if (valid !== "museum") museum?.pause();
+    if (valid === "desk" || (opts.fromHash && valid !== "museum")) {
+      if (diaryEntries !== allDiaries) selectVolume();
+      state.returnToMuseum = false;
+      if (museum) {
+        museum.dispose();
+        museum = null;
+        museumWelcome.hidden = false;
+      }
+    }
+    if (valid === "museum") state.returnToMuseum = true;
+    for (const btn of document.querySelectorAll(".stage-bar [data-close-view]")) {
+      const back = state.returnToMuseum ? "返回展厅" : "回到书桌";
+      btn.setAttribute("aria-label", back);
+      btn.querySelector(".back-label").textContent = back;
+    }
     state.view = valid;
+    document.title = valid === "museum" ? "日记博物馆 · Claude大小姐的日记本" : deskTitle;
 
     document.body.classList.toggle("view-open", valid !== "desk");
     if (deskEl) {
@@ -295,7 +389,12 @@
       setHiddenInert(node, k !== valid);
     }
 
-    if (valid === "diary") {
+    if (valid === "museum") {
+      if (!opts.fromHash) setHashSilent("museum");
+      if (diaryEntries !== allDiaries) selectVolume();
+      void enterMuseum();
+      announce("已进入日记博物馆");
+    } else if (valid === "diary") {
       renderDiary();
       if (!opts.fromHash) syncDiaryHash();
       announce("已翻开每日日记本");
@@ -321,7 +420,7 @@
         if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
           state.lastTrigger.focus();
         }
-      } else {
+      } else if (valid !== "museum" || !museum) {
         const backBtn = views[valid]?.querySelector("[data-close-view]");
         if (backBtn) backBtn.focus();
       }
@@ -687,6 +786,13 @@
     return mobileMq.matches ? 4 : 8;
   }
 
+  function showPhoto(list, index, trigger) {
+    openLightbox(list.map((s) => ({
+      src: s.photo, title: "To " + s.name, text: s.caption, avatar: s.avatar,
+      href: "https://space.bilibili.com/" + s.mid,
+    })), index, trigger);
+  }
+
   function createPolaroidCard(supporter, globalIdx, allList, rotDeg) {
     const avatarNode = supporter.avatar
       ? el("img", { class: "polaroid-av", src: supporter.avatar, alt: "", width: 24, height: 24 })
@@ -699,16 +805,7 @@
         class: "polaroid-card",
         style: { "--rot": `${rotDeg}deg` },
         "aria-label": `放大查看给 ${supporter.name} 的拍立得`,
-        onClick: (ev) => {
-          const lbItems = allList.map((s) => ({
-            src: s.photo,
-            title: `To ${s.name}`,
-            text: s.caption,
-            avatar: s.avatar,
-            href: `https://space.bilibili.com/${s.mid}`,
-          }));
-          openLightbox(lbItems, globalIdx, ev.currentTarget);
-        },
+        onClick: (ev) => showPhoto(allList, globalIdx, ev.currentTarget),
       },
       el("img", {
         class: "polaroid-pic",
@@ -1986,6 +2083,7 @@
 
   function openLightbox(items, index, trigger) {
     if (!items || !items.length || !lbEl) return;
+    if (state.view === "museum") museum?.pause();
     state.lightbox = { open: true, items, index: Math.max(0, Math.min(items.length - 1, index)), trigger };
     renderLightbox();
     if (state.view !== "desk" && views[state.view]) {
@@ -2009,6 +2107,7 @@
     if (opts.restoreFocus && trigger && typeof trigger.focus === "function") {
       trigger.focus();
     }
+    if (opts.restoreFocus && state.view === "museum") museum?.resume();
   }
 
   function stepLightbox(delta) {
@@ -2022,6 +2121,11 @@
   // ==================== Hash 路由解析 ====================
   function applyHashRoute(skipFocus = false) {
     const h = safeHashString();
+    if (h === "museum" && document.querySelector('[data-open="museum"]')) {
+      openView("museum", { fromHash: true, skipFocus });
+      return;
+    }
+    if (diaryEntries !== allDiaries) selectVolume();
     if (!h || h === "desk") {
       openView("desk", { fromHash: true, skipFocus });
       return;
@@ -2093,7 +2197,7 @@
       return;
     }
     if (ev.target.closest("[data-close-view]")) {
-      openView("desk");
+      closeView();
       return;
     }
     const diaryTabBtn = ev.target.closest("[data-diary-tab]");
@@ -2138,9 +2242,9 @@
       if (state.lightbox.open) {
         ev.preventDefault();
         closeLightbox({ restoreFocus: true });
-      } else if (state.view !== "desk") {
+      } else if (state.view !== "desk" && !(state.view === "museum" && museum?.escape())) {
         ev.preventDefault();
-        openView("desk");
+        closeView();
       }
       return;
     }
@@ -2275,6 +2379,7 @@
       .then((fresh) => {
         if (fresh && fresh.totals && fresh.generatedAt !== ledger?.generatedAt) {
           ledger = fresh;
+          museum?.updateLedger(fresh);
           if (state.view === "ledger") renderLedger();
         }
       })
