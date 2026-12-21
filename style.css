@@ -3,8 +3,8 @@
  * 2026-11-20 改版：清晰胡桃木纹、两套字体（霞鹜文楷 + 得意黑）、物件摆正、封面展示最新一篇、
  * 横线与行高对齐、单一滚动容器、视图背景沿用桌面木纹。
  */
-@font-face { font-family: "LXGW WenKai"; src: url("fonts/wenkai.woff2?v=c13a022d41") format("woff2"); font-display: swap; }
-@font-face { font-family: "Smiley Sans"; src: url("fonts/smiley.woff2?v=5dbc1f7d1d") format("woff2"); font-display: swap; }
+@font-face { font-family: "LXGW WenKai"; src: url("fonts/wenkai.woff2?v=29addaefbf") format("woff2"); font-display: swap; }
+@font-face { font-family: "Smiley Sans"; src: url("fonts/smiley.woff2?v=fdb9d5f62b") format("woff2"); font-display: swap; }
 
 :root {
   color-scheme: light dark;
@@ -4289,5 +4289,117 @@ button, input { font: inherit; color: inherit; }
   }
   .apt-world .apt-panel-art {
     width: min(100%, calc((100dvh - 420px) * 1.5));
+  }
+}
+
+.apt-world .apt-canvas.apt-petting:not(.is-dragging) {
+  cursor: pointer;
+}
+.apt-world .apt-play {
+  color: var(--gold);
+}
+.apt-world .apt-chat {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: max-content;
+  transform: translate(-50%, -100%);
+  padding: 8px 14px;
+  border-radius: 17px;
+  background: #fff6e5f5;
+  box-shadow: 0 3px 14px #3119183b;
+  border: 1px solid #bb885963;
+  font: 17px/1.35 var(--hand);
+  color: #35281d;
+  pointer-events: none;
+}
+.apt-chat::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 8px;
+  background: #fff6e5f5;
+  top: 100%;
+  left: 50%;
+  clip-path: polygon(0 0, 100% 0, 36% 100%);
+}
+.apt-chat b {
+  color: #a44321;
+  font-size: 0.91em;
+}
+.apt-chat[data-actor="bluewhale"] b {
+  color: #245392;
+}
+.apt-world .apt-pose {
+  position: absolute;
+  bottom: calc(var(--y) + 63px);
+  right: var(--x);
+  padding: 0 14px;
+  border: 1px solid #f9d388;
+  color: #452a13;
+  background: #ffe4ad;
+  box-shadow: 0 3px 10px #30181136;
+  font-size: 16px;
+  border-radius: 24px;
+}
+.apt-world .apt-pose:hover {
+  background: #fff3d2;
+}
+.apt-world.is-bare :is(.apt-chat, .apt-pose) {
+  display: none;
+}
+@media (max-width: 1190px) {
+  .has-friends .apt-keys {
+    display: none;
+  }
+}
+@media (max-width: 780px), (pointer: coarse) {
+  .apt-world .apt-pose {
+    bottom: calc(var(--y) + 174px);
+    font-size: 14px;
+    padding: 0 11px;
+  }
+  .apt-pose svg {
+    display: none;
+  }
+}
+@media (max-width: 680px), (max-height: 545px) {
+  .apt-world .apt-chat {
+    font-size: 14px;
+    padding: 7px 11px;
+    gap: 5px;
+  }
+  .has-friends .apt-dock :is(.apt-tab, .apt-main) {
+    font-size: 15px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+}
+@media (max-width: 424px) {
+  .has-friends .apt-dock :is(.apt-tab, .apt-main) {
+    padding: 0 9px;
+  }
+  .has-friends .apt-dock :is(.apt-tab, .apt-main):not(.apt-play) svg {
+    display: none;
+  }
+}
+@media (max-width: 335px) {
+  .has-friends .apt-dock :is(.apt-tab, .apt-main) {
+    font-size: 14px;
+    padding: 0 6px;
+  }
+}
+@media (orientation: landscape) and (max-height: 545px) {
+  .apt-world .apt-pose {
+    bottom: calc(var(--y) + 77px);
+  }
+}
+@media (orientation: landscape) and (max-height: 545px) and (max-width: 615px) {
+  .has-friends .apt-dock :is(.apt-tab, .apt-main) {
+    padding: 0 7px;
+  }
+  .has-friends .apt-dock :is(.apt-tab, .apt-main):not(.apt-play) svg {
+    display: none;
   }
 }
