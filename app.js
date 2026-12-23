@@ -1485,8 +1485,10 @@
     }
     if (diaryEntries !== allDiaries) selectVolume();
     const chapter = /^apartment\/(\d{1,5})$/.exec(h);
-    if ((h === "apartment" || chapter) && apartmentAvailable) {
+    const room101 = h === "apartment/room/101";
+    if ((h === "apartment" || chapter || room101) && apartmentAvailable) {
       openView("apartment", { fromHash: true, skipFocus });
+      if (room101 && currentWorld?.name === "apartment") currentWorld.instance.visitClaude();
       if (chapter && currentWorld?.name === "apartment") currentWorld.instance.showEpisode(Number(chapter[1]));
       return;
     }
